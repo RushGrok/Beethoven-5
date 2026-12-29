@@ -1,0 +1,87 @@
+[
+  {
+    "a": "02_compressor_housing",
+    "b": "03_purchased_compressor_wheel",
+    "overlap_mm3": 41.44
+  },
+  {
+    "a": "02_compressor_housing",
+    "b": "23_outer_casing",
+    "overlap_mm3": 778.58
+  },
+  {
+    "a": "03_purchased_compressor_wheel",
+    "b": "07_shaft_tunnel",
+    "overlap_mm3": 850.59
+  },
+  {
+    "a": "04_diffuser_vane_ring",
+    "b": "07_shaft_tunnel",
+    "overlap_mm3": 1036.73
+  },
+  {
+    "a": "04_diffuser_vane_ring",
+    "b": "19_lube_line",
+    "overlap_mm3": 10.54
+  },
+  {
+    "a": "06_main_shaft",
+    "b": "24_exhaust_nozzle",
+    "overlap_mm3": 141.37
+  },
+  {
+    "a": "07_shaft_tunnel",
+    "b": "19_lube_line",
+    "overlap_mm3": 6.93
+  },
+  {
+    "a": "12_combustor_outer_liner",
+    "b": "14_combustor_dome",
+    "overlap_mm3": 131.09
+  },
+  {
+    "a": "12_combustor_outer_liner",
+    "b": "17_purchased_glow_plug",
+    "overlap_mm3": 25.37
+  },
+  {
+    "a": "13_combustor_inner_liner",
+    "b": "14_combustor_dome",
+    "overlap_mm3": 73.99
+  },
+  {
+    "a": "13_combustor_inner_liner",
+    "b": "20_purchased_ngv_ring",
+    "overlap_mm3": 78.02
+  },
+  {
+    "a": "14_combustor_dome",
+    "b": "19_lube_line",
+    "overlap_mm3": 8.41
+  },
+  {
+    "a": "15_fuel_manifold_ring",
+    "b": "18_purchased_fuel_fitting",
+    "overlap_mm3": 43.69
+  },
+  {
+    "a": "19_lube_line",
+    "b": "23_outer_casing",
+    "overlap_mm3": 7.78
+  },
+  {
+    "a": "20_purchased_ngv_ring",
+    "b": "21_purchased_turbine_wheel",
+    "overlap_mm3": 20.74
+  },
+  {
+    "a": "21_purchased_turbine_wheel",
+    "b": "24_exhaust_nozzle",
+    "overlap_mm3": 0.35
+  },
+  {
+    "a": "22_turbine_nut",
+    "b": "24_exhaust_nozzle",
+    "overlap_mm3": 261.8
+  }
+]

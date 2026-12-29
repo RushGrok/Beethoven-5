@@ -5,6 +5,16 @@
 
 ---
 
+![Beethoven 5 half-section cutaway](beethoven5_half_section_render.png)
+
+*Half-section cutaway of the Beethoven 5 assembly. Files: [`step/beethoven5_half_section.step`](step/beethoven5_half_section.step), [`stl/beethoven5_half_section.stl`](stl/beethoven5_half_section.stl).*
+
+## Launch starter (concept)
+
+![Beethoven 5 launch starter concept diagram](starter/beethoven5_starter_diagram.png)
+
+*Concept diagram of the launch starter. PDF: [`starter/beethoven5_starter_diagram.pdf`](starter/beethoven5_starter_diagram.pdf).*
+
 ## 1. Design Philosophy & Fixed Envelope
 
 Built around purchasable off-the-shelf anchor components rather than scaling an existing engine:

@@ -34,6 +34,7 @@ Part of the Beethoven family: [Beethoven No. 8](https://github.com/RushGrok/JetE
 ## Download the model
 
 - Full assembly: [STEP](cad/step/00_assembly_microturbine_40N.step) (67 MB) · [STL](cad/stl/00_assembly_microturbine_40N.stl) (23 MB)
+- Assembly with the casing and inlet cover removed so the insides show: [STL](cad/stl/00_assembly_microturbine_40N_no_cover.stl) (21 MB)
 - Every part as its own STEP and STL in [`cad/step`](cad/step) and [`cad/stl`](cad/stl)
 - Diffuser family (rings A through D on one common backplate) in [`cad/diffuser_family`](cad/diffuser_family)
 
@@ -80,6 +81,8 @@ Part of the Beethoven family: [Beethoven No. 8](https://github.com/RushGrok/JetE
 
 The full overlap check and per-part geometry are in [`docs/validation.json`](docs/validation.json).
 
+Planned improvements, including the D-Squirrel flow straightener idea, are in [`docs/IMPROVEMENTS.md`](docs/IMPROVEMENTS.md).
+
 ## Repository layout
 
 ```
@@ -88,7 +91,7 @@ cad/
   stl/               the same set as STL
   diffuser_family/   interchangeable diffuser rings and assemblies
   source/            Python build and render scripts
-docs/                validation and mass reports
+docs/                validation and mass reports, improvements log
 images/              renders
 archive/v1/          the first-pass Beethoven 5 concept, kept for reference
 ```

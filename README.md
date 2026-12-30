@@ -4,6 +4,12 @@
 
 ![Beethoven 5 labeled cutaway](images/cutaway_github.png)
 
+### [▶ Launch the simulator](https://rushgrok.github.io/Beethoven-5/)
+
+[![Beethoven 5 simulator](images/simulator_screenshot.png)](https://rushgrok.github.io/Beethoven-5/)
+
+A live, in-browser model of Beethoven 5 at its KJ66-class design point. Start the engine, move the power lever, and watch thrust, rpm, and station temperatures respond. Click the picture to open it.
+
 Beethoven 5 is a 40 N class, single-stage micro gas turbine in the KJ66 family, designed in CAD by Colton Sullivan ([@Colton_Rush](https://x.com/Colton_Rush)). Every one of its 34 parts is modeled as its own solid, from the compressor impeller and 25-vane nozzle guide ring to the 27-blade turbine wheel and a 340-hole perforated nozzle liner, and the full assembly checks clean with zero part overlaps.
 
 | Casing diameter | Length | Parts | Modeled mass | Overlaps |
@@ -92,7 +98,8 @@ cad/
   diffuser_family/   interchangeable diffuser rings and assemblies
   source/            Python build and render scripts
 docs/                validation and mass reports, improvements log
-images/              renders
+images/              renders and the simulator screenshot
+index.html           the browser simulator, served by GitHub Pages
 archive/v1/          the first-pass Beethoven 5 concept, kept for reference
 ```
 

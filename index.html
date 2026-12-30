@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beethoven 5 · Single-Stage Micro Gas Turbine Simulator</title>
+<style>
+  :root { --bg:#cfc8b8; --panel:#ddd6c6; --line:#a69e8c; --text:#111827; --muted:#2f3743; --accent:#0969b2; color-scheme:light; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.35 "Segoe UI", system-ui, sans-serif; }
+  header.sticky {
+    position: sticky; top: 0; z-index: 20;
+    display: grid; grid-template-columns: minmax(280px,.5fr) auto minmax(220px,.6fr); align-items: center; gap: 12px;
+    padding: 5px 12px; background: rgba(221,214,198,.97); border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px); box-shadow:0 1px 5px rgba(15,23,42,.06);
+  }
+  .brand { min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  #sim-title {
+    margin:0; max-width:100%; color:#000;
+    font-family:Impact,"Arial Black","Arial Bold",sans-serif;
+    font-size:40px; font-weight:400; line-height:1.05; letter-spacing:-.01em;
+    white-space:nowrap;
+  }
+  .brand-actions { display:flex; align-items:center; flex-wrap:wrap; gap:5px 9px; }
+  .brand-subtitle { color:var(--muted); font-size:12px; font-weight:600; letter-spacing:.01em; }
+  #instructions {
+    border:1px solid #111; background:#111; color:#fff; border-radius:999px;
+    padding:5px 13px; font:700 12px/1.3 "Segoe UI",system-ui,sans-serif; cursor:pointer;
+    white-space:nowrap; min-width:122px; min-height:28px;
+  }
+  #instructions:hover { background:#333; }
+  #instructions[aria-pressed="true"] { background:#e6e0d2; color:#000; }
+  .instructions-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .instructions-highlight { outline:3px solid #f59e0b !important; outline-offset:-3px; animation:instructions-pulse 1.1s ease-in-out infinite; }
+  @keyframes instructions-pulse {
+    0%,100% { outline-color:#f59e0b; box-shadow:0 0 0 3px rgba(255,237,170,.95),0 0 12px 4px rgba(245,158,11,.65); }
+    50% { outline-color:#fde047; box-shadow:0 0 0 5px rgba(245,158,11,.9),0 0 24px 9px rgba(245,158,11,.85); }
+  }
+  .thrustbox { text-align:center; display:flex; align-items:center; justify-content:center; gap:10px; }
+  .thrustbox .label { color:var(--muted); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+  .thrustbox strong { font-size: 30px; font-variant-numeric: tabular-nums; line-height:1; }
+  .thrustbox span { color:var(--muted); margin-left:4px; }
+  .header-primary { display:flex; align-items:center; gap:12px; }
+  .header-main-readouts { display:flex; justify-content:center; align-items:stretch; gap:9px; }
+  .header-main-readout { text-align:center; white-space:nowrap; }
+  #header-speed { border-left:1px solid var(--line); padding-left:12px; }
+  .header-extra { border-left:1px solid var(--line); padding-left:12px; }
+  .header-sub { color:var(--muted); }
+  .header-nozzle { align-self:center; text-align:left; line-height:1.35; font-size:13px; font-variant-numeric:tabular-nums; }
+  #header-fuel { text-align:center; font-size:13px; line-height:16px; margin-bottom:2px; white-space:nowrap; }
+  #header-fuel span { color:var(--muted); }
+  #header-fuel b { font-variant-numeric:tabular-nums; margin-left:4px; }
+  .audio { justify-self:end; display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .audio button, .pill, .toggle {
+    border:1px solid var(--line); background:#e6e0d2; color:var(--text);
+    border-radius:999px; padding:6px 12px; cursor:pointer;
+  }
+  .audio button { min-width: 74px; }
+  .volume-control { display:flex; align-items:center; gap:7px; padding-left:10px; border-left:1px solid var(--line); }
+  .volume-control label { font-size:12px; font-weight:650; }
+  .volume-control input { width:92px; accent-color:#0969b2; cursor:pointer; }
+  .volume-control output { font-size:12px; min-width:32px; font-variant-numeric:tabular-nums; }
+  .audio #mute { min-width:66px; }
+  button:focus-visible, input:focus-visible { outline:2px solid #0969b2; outline-offset:2px; }
+  main { max-width:none; margin: 0 auto; padding: 6px 10px 8px; }
+  .layout { display:grid; grid-template-columns:minmax(450px,32%) minmax(0,1fr); gap: 8px; align-items:start; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:7px; }
+  h2 { margin:0 0 8px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .pill {
+    display:flex; align-items:center; gap:4px; width:100%;
+    margin:0; padding:3px 8px;
+    border-radius:999px; border:1px solid #a69e8c; background:#e6e0d2;
+    cursor:text;
+  }
+  .pill span { color:#1c2738; white-space:nowrap; font-size:11px; }
+  .pill input {
+    margin-left:auto; width:48px; min-width:0; border:0; outline:none; background:transparent;
+    color:var(--text); text-align:right; font:650 12px/1.2 "Segoe UI", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums; padding:0;
+  }
+  .pill em { color:var(--muted); font-style:normal; font-size:10px; min-width:0; }
+  .pill:focus-within { border-color:#0969b2; }
+  .diagram-wrap { position:relative; }
+  canvas { width:100%; height:auto; display:block; background:#ffffff; border-radius:12px; }
+  .legend { display:flex; align-items:center; gap:8px; margin-top:4px; color:var(--muted); font-size:12px; }
+  .bar { flex:1; height:7px; border-radius:99px; background: linear-gradient(90deg, #083a8a, #00b7d8 35%, #3dcc6a 42%, #f2d23a 48%, #ff8a1f 62%, #e12626 82%, #d000c8); }
+  input[type=range] { width:100%; }
+  .dials { display:grid; grid-template-columns: repeat(5, 1fr); gap:5px; margin-top:6px; }
+  .dial { display:grid; grid-template-columns:42px 1fr; grid-template-rows:auto auto; align-items:center; column-gap:5px; text-align:center; background:#ddd6c6; border:1px solid var(--line); border-radius:8px; padding:3px 6px; }
+  .dial canvas { grid-column:1; grid-row:1 / span 2; width:42px; height:42px; margin:0 auto; background:transparent; }
+  .dial .name { grid-column:2; grid-row:1; text-align:left; color:var(--muted); font-size:11px; }
+  .dial .val { grid-column:2; grid-row:2; text-align:left; font-variant-numeric: tabular-nums; font-weight:650; font-size:12px; }
+  .status { margin:4px 0 0; color:#1f2937; font-size:12px; }
+  .status[hidden] { display:none; }
+  .metrics { display:grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap:4px; margin-top:5px; }
+  .metric { background:#ddd6c6; border:1px solid var(--line); border-radius:6px; padding:3px 4px; }
+  .metric b { display:block; font-size:14px; font-variant-numeric: tabular-nums; white-space:nowrap; }
+  .metric span { display:block; color:var(--muted); font-size:10px; white-space:nowrap; }
+  table { width:100%; border-collapse: collapse; margin-top:8px; font-variant-numeric: tabular-nums; }
+  th, td { padding:5px 6px; border-bottom:1px solid #b5ac99; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:600; }
+  .notes { color:#1f2937; }
+  .notes li { margin:4px 0; }
+  .diagram-scroll { overflow-x:auto; }
+  #engine-stage { position:relative; min-width:850px; background:var(--panel); }
+  .engine-canvas { position:relative; max-width:calc((100vh - 345px) * 1400 / 420); min-width:0; margin:0 auto; width:100%; }
+  #flow-beads { position:absolute; inset:0; width:100%; height:100%; background:transparent; border-radius:0; z-index:3; }
+  #station-arrows { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; z-index:1; }
+  .chip-row, #stagechips { position:relative; height:47px; margin-top:0; }
+  .chip-row.top { margin-bottom:4px; }
+  .chip-row.bottom, #stagechips { margin-top:4px; }
+  .chip {
+    position:absolute; top:0; transform:translateX(-50%);
+    text-align:center; background:#e6e0d2; border:1px solid #a69e8c; border-radius:8px;
+    padding:1px; line-height:1.05; z-index:2;
+    box-shadow:0 1px 3px rgba(15,23,42,.08);
+  }
+  .chip b { display:block; font-size:10px; color:#172033; font-weight:700; white-space:nowrap; line-height:11px; }
+  .chip .t, .chip .p, .chip .v { display:block; font-size:10px; font-variant-numeric:tabular-nums; white-space:nowrap; color:#243247; line-height:11px; }
+  .chip .v { margin:0 2px; border-radius:4px; font-weight:700; }
+  .control-panel { border-radius:8px; padding:6px 8px; margin-bottom:0; border:1.5px solid; min-width:0; }
+  .control-panel h2 { margin:0; font-size:13px; letter-spacing:.02em; text-transform:none; font-weight:750; }
+  .control-heading { display:flex; align-items:center; justify-content:space-between; gap:4px; }
+  .control-heading strong { font-size:21px; line-height:1; font-variant-numeric:tabular-nums; }
+  .control-help { margin:2px 0 3px; font-size:10.5px; line-height:1.2; color:#1f2937; }
+  .throttle-panel { background:#c9c5b8; border-color:#4f79a8; }
+  .throttle-panel h2, .throttle-panel .control-heading strong { color:#0d3668; }
+  .control-panel input[type=range] { height:17px; cursor:pointer; margin:1px 0; }
+  #throttle { accent-color:#0969b2; }
+  .ticks { display:flex; justify-content:space-between; color:#1f2937; font-size:10px; }
+  .startup-panel { background:#c4c6b3; border-color:#3f8a68; }
+  .startup-panel h2, .startup-step { color:#044a37; }
+  #startup { width:100%; padding:5px 8px; font-size:12px; font-weight:750; border:1px solid #047857; background:#e6e0d2; color:#065f46; }
+  #startup[disabled] { opacity:.7; cursor:wait; }
+  .startup-step { margin:3px 0 0; font-size:10.5px; min-height:0; }
+  .nozzle-panel { background:#c4bdad; border-color:#5f625f; }
+  .nozzle-panel h2, .nozzle-panel .control-heading strong { color:#1e293b; }
+  .nozzle-panel .control-heading strong { font-size:16px; white-space:nowrap; }
+  .nozzle-mode { font-size:11px; font-weight:750; border-radius:999px; padding:3px 8px; background:#e6e0d2; border:1px solid #94a3b8; color:#334155; }
+  .flight-panel { background:#c7c3ba; border-color:#5553a8; display:grid; grid-template-columns:1fr 1fr; gap:3px 4px; align-content:start; }
+  .flight-panel h2 { color:#2d287f; }
+  .flight-panel > :not(.pill) { grid-column:1 / -1; }
+  .flight-panel .pill { background:#e0d9ca; flex-wrap:wrap; justify-content:center; border-radius:7px; padding:2px 4px; gap:0 3px; }
+  .flight-panel .pill span { width:100%; font-size:10px; text-align:center; }
+  .flight-state { font-size:11px; font-weight:750; border-radius:999px; padding:3px 8px; background:#e6e0d2; border:1px solid #a5b4fc; color:#3730a3; }
+  .flight-state.on { background:#3730a3; border-color:#3730a3; color:#fff; }
+  .flight-buttons { display:flex; gap:4px; }
+  .flight-buttons button { flex:1; padding:4px; font-size:11px; font-weight:750; border:1px solid #4338ca; background:#e6e0d2; color:#3730a3; border-radius:8px; cursor:pointer; }
+  #flight-toggle[aria-pressed=true] { background:#3730a3; color:#fff; }
+  .flight-readout { display:none; align-items:center; gap:10px; margin-top:0; padding:2px 6px; border:1px solid #a69e8c; border-radius:10px; background:#c7c3ba; font-size:12px; text-align:left; }
+  .flight-readout.show { display:flex; }
+  .flight-readout .fs-main { font-size:15px; font-weight:750; color:#3730a3; white-space:nowrap; }
+  .flight-readout .fs-sub { color:#334155; white-space:nowrap; }
+  #flight-trace { width:105px; height:34px; background:#ddd6c6; border:1px solid #a69e8c; border-radius:6px; }
+  #ignition-flash {
+    position:absolute; z-index:6; pointer-events:none; width:92px; height:92px; margin:-46px 0 0 -46px;
+    border-radius:50%; background:radial-gradient(circle, #fff7cc 0%, #ffb703 28%, #f97316 52%, rgba(249,115,22,0) 72%);
+    box-shadow:0 0 28px 10px rgba(251,146,60,.75); opacity:0; transform:scale(.35);
+  }
+  #ignition-flash.show { animation: ignition-pop .9s ease-out; }
+  @keyframes ignition-pop {
+    0% { opacity:0; transform:scale(.25); }
+    25% { opacity:1; transform:scale(1.15); }
+    100% { opacity:0; transform:scale(1.7); }
+  }
+  .ab-state { font-size:11px; font-weight:750; border-radius:999px; padding:3px 8px; background:#e6e0d2; border:1px solid #94a3b8; color:#334155; }
+  #bead-tip { position:absolute; z-index:5; pointer-events:none; background:#e6e0d2; color:var(--text); border:1px solid #94a3b8; border-radius:8px; padding:6px 9px; box-shadow:0 3px 10px rgba(15,23,42,.15); font-size:12px; white-space:nowrap; }
+  #bead-tip[hidden] { display:none; }
+  .layout > section:first-child { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; align-items:stretch; }
+  .layout > section:first-child > h2 { grid-column:1 / -1; margin:2px 0 0; font-size:11px; }
+  .fuel-mode-bar { display:flex; align-items:center; gap:5px; margin:0; }
+  .fuel-mode-bar b { margin-right:4px; font-size:13px; color:#fff; }
+  .fuel-mode-bar button { flex:1; padding:4px 7px; border:1px solid #64748b; border-radius:7px; background:#e6e0d2; color:#172033; font-weight:700; font-size:12px; cursor:pointer; }
+  .fuel-mode-bar button[aria-pressed=true] { background:#1e3a5f; color:#fff; border-color:#1e3a5f; }
+  .fuel-settings { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:2px 5px; margin-top:5px; }
+  .fuel-settings .pill { margin:0; padding:2px 4px; }
+  .fuel-settings output { font-size:10px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .power-lever-panel { grid-column:1 / -1; display:flex; align-items:center; gap:12px; padding:6px 12px; margin-bottom:0; border:2px solid #25364b; border-radius:10px; background:linear-gradient(120deg,#273445,#465569); color:#fff; }
+  .lever-track { position:relative; width:112px; height:128px; flex:none; margin:0; }
+  #power-lever { position:absolute; width:124px; height:38px; left:32px; top:64px; transform:translate(-50%,-50%) rotate(-90deg); margin:0; appearance:none; -webkit-appearance:none; background:transparent; cursor:grab; z-index:2; touch-action:none; }
+  #power-lever::-webkit-slider-runnable-track { height:10px; border-radius:8px; background:linear-gradient(90deg,#111827,#3b82f6); border:1px solid #cbd5e1; box-shadow:inset 0 2px 4px #000; }
+  #power-lever::-moz-range-track { height:10px; border-radius:8px; background:linear-gradient(90deg,#111827,#3b82f6); }
+  #power-lever::-webkit-slider-thumb { -webkit-appearance:none; width:25px; height:42px; margin-top:-17px; border-radius:6px; border:2px solid #f8fafc; background:repeating-linear-gradient(90deg,#cfd4d8 0 3px,#8b96a3 3px 5px); box-shadow:0 2px 5px rgba(0,0,0,.65); }
+  #power-lever::-moz-range-thumb { width:25px; height:42px; border-radius:6px; border:2px solid #f8fafc; background:#b8c0c8; }
+  .lever-marks { position:absolute; inset:0; pointer-events:none; }
+  .lever-marks span { position:absolute; left:60px; top:calc(115px - var(--p) * 1.02px); transform:translateY(-50%); font-size:10px; line-height:11px; font-weight:700; }
+  .lever-info { flex:1; min-width:0; display:flex; flex-direction:column; gap:7px; }
+  .lever-heading { display:flex; justify-content:space-between; align-items:center; font-size:17px; font-weight:750; }
+  .lever-heading strong { font-size:27px; font-variant-numeric:tabular-nums; }
+  #pilot-mode { align-self:flex-start; padding:5px 12px; border:1px solid #d1d5db; border-radius:999px; background:#e6e0d2; color:#172033; font-weight:750; cursor:pointer; }
+  #pilot-mode[aria-checked=true] { background:#34d399; border-color:#a7f3d0; color:#062e23; }
+  #power-lever-state { font-size:12px; font-weight:700; color:#e5e7eb; min-height:14px; }
+  .lever-shortcuts { display:flex; gap:5px; }
+  .lever-shortcuts button { flex:1; padding:4px 5px; border-radius:5px; border:1px solid #94a3b8; background:#334155; color:white; font-size:11px; cursor:pointer; }
+  .pilot-locked { opacity:.48; pointer-events:none; }
+  #power-lever:disabled, .lever-shortcuts button:disabled { opacity:.45; cursor:default; }
+  .geom-panel { background:#c4bdad; border-color:#5f625f; }
+  .geom-panel h2 { color:#1e293b; }
+  .geom-list { margin:4px 0 0; padding-left:16px; font-size:11px; color:#1f2937; }
+  .caption-bar { display:none; margin:6px 0 0; padding:6px 8px; background:#111; color:#fff; border-radius:8px; font-size:12px; }
+  .caption-bar.show { display:block; }
+  @media (min-width:1201px) and (max-width:1500px) {
+    .metrics { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .header-main-readouts { gap:10px; }
+    #flight-trace { display:none; }
+  }
+  @media (max-width:1200px) {
+    header.sticky { grid-template-columns:1fr auto; }
+    .brand { grid-column:1; grid-row:1; }
+    .thrustbox { grid-column:2; grid-row:1; }
+    .audio { grid-column:1 / -1; grid-row:2; justify-self:start; justify-content:flex-start; }
+    .layout { grid-template-columns:minmax(0,1fr); }
+    .header-main-readouts { flex-wrap:wrap; justify-content:center; gap:8px; }
+    .engine-canvas { max-width:none; }
+    main { padding:14px 16px 40px; }
+  }
+  @media (max-width:900px) {
+    header.sticky { grid-template-columns:1fr; }
+    .brand,.thrustbox,.audio { grid-column:1; grid-row:auto; }
+    .layout, .metrics, .dials { grid-template-columns: 1fr; }
+    .layout > section:first-child { grid-template-columns:1fr; }
+    #sim-title { font-size:clamp(23px,7.7vw,38px); }
+    .brand-subtitle { display:none; }
+  }
+  @media (min-width:1400px) { #sim-title { font-size:44px; } }
+  @media (prefers-reduced-motion:reduce) {
+    .instructions-highlight { animation:none; box-shadow:0 0 0 3px rgba(245,158,11,.8); }
+  }
+</style>
+</head>
+<body>
+<header class="sticky">
+  <div class="brand">
+    <h1 id="sim-title">Beethoven 5</h1>
+    <div class="brand-actions">
+      <button id="instructions" type="button" aria-pressed="false">Instructions</button>
+      <span class="brand-subtitle">Single-Stage Micro Gas Turbine Simulator</span>
+    </div>
+  </div>
+  <div class="thrustbox">
+    <div class="header-primary">
+      <div id="header-fuel"><span>Fuel</span> <b id="header-fuel-value">0.000 kg/s</b></div>
+      <div class="header-main-readouts">
+        <div class="header-main-readout">
+          <div class="label">Net thrust</div>
+          <strong id="thrust">0.0</strong><span>N</span>
+          <div id="thrust-lbf" style="color:var(--muted)">0.0 lbf</div>
+        </div>
+        <div class="header-main-readout" id="header-speed">
+          <div class="label">Flight speed</div>
+          <strong id="header-speed-ms">0.0</strong><span>m/s</span>
+          <div id="header-speed-sub" style="color:var(--muted)"><span id="header-speed-mph">0</span> mph · Mach <span id="header-speed-mach">0.00</span></div>
+        </div>
+        <div class="header-main-readout header-extra">
+          <div class="label">RPM</div>
+          <strong id="header-rpm">0</strong>
+          <div class="header-sub">engine speed</div>
+        </div>
+        <div class="header-main-readout header-extra">
+          <div class="label">Throttle</div>
+          <strong id="header-throttle">0</strong><span>%</span>
+          <div class="header-sub" id="header-lever">Lever 0%</div>
+        </div>
+        <div class="header-main-readout header-extra header-nozzle">
+          <div class="label">Convergent</div>
+          <div>A9/A8 <b id="header-exit-ratio">1.00</b></div>
+          <div>Exit Mach <b id="header-exit-mach">0.00</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="flight-readout" id="flight-readout" aria-live="off">
+      <div>
+        <div class="fs-main"><span id="flight-ms">0.0</span> m/s · Mach <span id="flight-mach">0.00</span></div>
+        <div class="fs-sub"><span id="flight-kmh">0</span> km/h · <span id="flight-mph">0</span> mph · drag <span id="flight-drag">0</span> N</div>
+      </div>
+      <canvas id="flight-trace" width="150" height="40" aria-label="Flight speed versus time"></canvas>
+    </div>
+  </div>
+  <div class="audio">
+    <button id="music" type="button">Play</button>
+    <span id="music-note" style="color:var(--muted);font-size:12px">Turbine tone</span>
+    <div class="volume-control">
+      <button id="mute" type="button" aria-pressed="false" aria-label="Mute all sound">Mute</button>
+      <label for="volume">Volume</label>
+      <input id="volume" type="range" min="0" max="100" step="1" value="10" aria-label="Volume">
+      <output id="volume-val" for="volume">10%</output>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="layout">
+    <section class="card">
+      <div class="power-lever-panel" id="power-lever-panel">
+        <div class="lever-track">
+          <input id="power-lever" type="range" min="0" max="100" step="1" value="0" aria-label="Power lever" aria-orientation="vertical">
+          <div class="lever-marks" aria-hidden="true">
+            <span style="--p:100">100</span>
+            <span style="--p:75">75</span>
+            <span style="--p:50">50</span>
+            <span style="--p:25">25</span>
+            <span style="--p:0">0</span>
+          </div>
+        </div>
+        <div class="lever-info">
+          <div class="lever-heading"><label for="power-lever">Power lever</label><strong id="power-lever-val">0%</strong></div>
+          <button type="button" id="pilot-mode" role="switch" aria-checked="true">Pilot lever ON</button>
+          <div id="power-lever-state">OFF</div>
+          <div class="lever-shortcuts">
+            <button type="button" data-lever="0">Off</button>
+            <button type="button" data-lever="10">Idle</button>
+            <button type="button" data-lever="100">Full</button>
+          </div>
+          <div class="fuel-mode-bar" role="group" aria-label="Fuel schedule">
+            <b>Fuel</b>
+            <button type="button" id="fuel-track" aria-pressed="true">Track airflow</button>
+            <button type="button" id="fuel-fixed" aria-pressed="false">Fixed kg/s</button>
+          </div>
+        </div>
+      </div>
+      <div class="control-panel throttle-panel">
+        <div class="control-heading"><h2><label for="throttle">Main Throttle</label></h2><strong id="throttle-val">0%</strong></div>
+        <input id="throttle" type="range" min="0" max="100" step="1" value="0" aria-label="Main throttle">
+        <div class="ticks"><span>Off</span><span>Idle</span><span>50%</span><span>75%</span><span>Full</span></div>
+        <div class="fuel-settings">
+          <label class="pill"><span>Fuel 100%</span><input id="fuel_flow_full_kg_s" inputmode="decimal" value="0.0029"><em>kg/s</em></label>
+          <output id="fuel-full-far" for="fuel_flow_full_kg_s"></output>
+          <label class="pill"><span>Idle</span><input id="fuel_flow_idle_kg_s" inputmode="decimal" value="0.00122"><em>kg/s</em></label>
+          <output id="fuel-idle-far" for="fuel_flow_idle_kg_s"></output>
+        </div>
+      </div>
+      <div class="control-panel startup-panel">
+        <div class="control-heading"><h2>Startup</h2><span class="ab-state" id="startup-state">READY</span></div>
+        <button id="startup" type="button">Start Engine</button>
+        <p class="startup-step" id="startup-step">Idle</p>
+      </div>
+      <div class="control-panel nozzle-panel">
+        <div class="control-heading"><h2>Fixed convergent nozzle</h2><strong id="nozzle-val">1282 mm²</strong></div>
+        <div class="control-help">Exit diameter 40.4 mm. Area is fixed. A9/A8 = 1.00.</div>
+        <div class="ticks"><span>40.4 mm exit</span><span class="nozzle-mode">FIXED</span></div>
+      </div>
+      <div class="control-panel flight-panel">
+        <div class="control-heading"><h2>Flight mode</h2><span class="flight-state" id="flight-state">OFF</span></div>
+        <div class="flight-buttons">
+          <button id="flight-toggle" type="button" aria-pressed="false">Turn On Flight Mode</button>
+          <button id="flight-reset" type="button">Reset speed to 0</button>
+        </div>
+        <label class="pill"><span>Aircraft mass</span><input id="aircraft_mass_kg" inputmode="decimal" value="8.0"><em>kg</em></label>
+        <label class="pill"><span>Drag area CdA</span><input id="drag_cda_m2" inputmode="decimal" value="0.016"><em>m²</em></label>
+      </div>
+      <div class="control-panel geom-panel">
+        <div class="control-heading"><h2>KJ66-class geometry</h2></div>
+        <ul class="geom-list">
+          <li>66 mm centrifugal compressor, 45 mm inducer, 15-vane radial diffuser</li>
+          <li>Annular combustor with vaporizer sticks</li>
+          <li>66 mm turbine, 27 blades, 25-vane NGV</li>
+          <li>Casing OD 107.4 mm, length about 130 mm</li>
+        </ul>
+      </div>
+      <h2>Inputs</h2>
+      <label class="pill"><span>Ambient temperature</span><input id="ambient_temperature_k" inputmode="decimal" value="285.4"><em>K</em></label>
+      <label class="pill"><span>Ambient pressure</span><input id="ambient_pressure_pa" inputmode="decimal" value="96380"><em>Pa</em></label>
+      <label class="pill"><span>Flight speed</span><input id="flight_speed_m_s" inputmode="decimal" value="0.0"><em>m/s</em></label>
+      <label class="pill"><span>Fuel LHV</span><input id="fuel_lhv_mj" inputmode="decimal" value="43.0"><em>MJ/kg</em></label>
+    </section>
+    <section>
+      <div class="card diagram-wrap">
+        <div class="diagram-scroll">
+          <div id="engine-stage">
+            <div id="stagechips-top" class="chip-row top"></div>
+            <div class="engine-canvas">
+              <canvas id="engine" width="1400" height="420" aria-label="Longitudinal cutaway of the Beethoven 5 micro gas turbine"></canvas>
+              <canvas id="flow-beads" width="1400" height="420" aria-label="Airflow beads colored by local Mach number"></canvas>
+            </div>
+            <div id="stagechips" class="chip-row bottom"></div>
+            <svg id="station-arrows" aria-hidden="true"></svg>
+            <div id="bead-tip" hidden></div>
+            <div id="ignition-flash" hidden></div>
+          </div>
+        </div>
+        <div class="legend"><span>Mach 0</span><div style="flex:1"><div class="bar" style="width:100%"></div><div style="display:flex;justify-content:space-between;margin-top:2px"><span></span><span>Mach 1</span><span>Mach 2</span></div></div></div>
+        <p class="status" id="status" hidden>Throttle at 0%.</p>
+        <div id="instructions-caption" class="caption-bar" aria-live="polite"></div>
+      </div>
+      <div class="dials" id="dials"></div>
+      <div class="metrics" id="metrics"></div>
+      <div class="card" style="margin-top:8px">
+        <h2>Stations</h2>
+        <table>
+          <thead><tr><th>Station</th><th>Tt °C</th><th>Pt kPa</th><th>Mach</th><th>Speed m/s</th></tr></thead>
+          <tbody id="station-body"></tbody>
+        </table>
+        <ul class="notes">
+          <li>0-D Brayton cycle scaled to the KJ66-class design point: 40 N, 0.126 kg/s, PR 1.56, 79,000 rpm, 2.9 g/s Jet-A, TIT 850 °C, Oklahoma City standard day at 420 m.</li>
+          <li>Idle is about 34,500 rpm and a few newtons. Calculated estimates, not measured engine data.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const R = 287.05, g_c = 1.40, cp_c = 1004.5, g_t = 1.333, cp_t = 1147.0;
+const Ndes = 79000, mdot_des = 0.126, PRdes = 1.56, TITdes = 1123.15;
+const fuel_des = 0.0029, A8 = Math.PI * Math.pow(0.0404/2, 2);
+const Tisa = 285.42, Pisa = 96380.16;
+const eta_in = 0.985, eta_c = 0.70, ploss = 0.035, eta_t = 0.81, eta_m = 0.975, eta_n = 0.915;
+const idle_rpm = 34500, idle_frac = 0.10, fuel_idle_des = 0.00122, pr_exp = 1.70;
+const eta_b_des = 0.9858822483623594;
+
+let last = null;
+let fuelMode = "track";
+let startupRunning = false;
+let startupToken = 0;
+let pilotMode = true;
+let pilotMain = 0;
+let pilotTimer = null, pilotLast = null;
+let flightMode = false, flightTimer = null, flightLastTime = null, flightBusy = false;
+let flightTrace = [], flightClock = 0;
+const FLIGHT_STEP_MS = 150;
+let soundMuted = false, soundContext = null, soundMaster = null, toneNodes = null, musicOn = false;
+let flowPhase = 0, previousFrame = null, visibleBeads = [];
+
+function num(id) {
+  const v = Number($(id).value);
+  return Number.isFinite(v) ? v : 0;
+}
+function fmt(v, d=1) {
+  if (v === null || v === undefined || !Number.isFinite(v)) return "—";
+  return v.toFixed(d);
+}
+function lerp(a,b,t){ return a+(b-a)*t; }
+function clamp(v,a,b){ return Math.max(a, Math.min(b,v)); }
+
+function solveEngine(opts) {
+  const throttle = clamp(opts.throttle_pct, 0, 100);
+  const T0 = Math.max(150, opts.ambient_temperature_k);
+  const P0 = Math.max(1000, opts.ambient_pressure_pa);
+  const V = Math.max(0, opts.flight_speed_m_s);
+  const lhv = Math.max(1e6, opts.fuel_lhv_j_kg);
+  const fuelFull = Math.max(0.0002, opts.fuel_flow_full_kg_s);
+  const fuelIdle = Math.max(0.0001, Math.min(fuelFull, opts.fuel_flow_idle_kg_s));
+  if (throttle <= 0) {
+    return offState(T0, P0, V);
+  }
+  const t = throttle / 100;
+  let rpm, fuelSched;
+  if (t < idle_frac) {
+    const u = t / idle_frac;
+    rpm = 9000 + (idle_rpm - 9000) * u;
+    fuelSched = fuelIdle * (0.45 + 0.55 * u);
+  } else {
+    const u = (t - idle_frac) / (1 - idle_frac);
+    rpm = idle_rpm + (Ndes - idle_rpm) * Math.pow(u, 0.90);
+    fuelSched = fuelIdle + (fuelFull - fuelIdle) * u;
+  }
+  const Tt0 = T0 + V*V/(2*cp_c);
+  const Pt0 = P0 * Math.pow(Tt0/T0, g_c/(g_c-1));
+  const a0 = Math.sqrt(g_c*R*T0);
+  const M0 = V / Math.max(a0, 1);
+  const rec = eta_in * (1 - 0.035*M0*M0);
+  const Tt2 = Tt0, Pt2 = Pt0 * rec;
+  const nc = (rpm / Ndes) * Math.sqrt(Tisa / Tt2);
+  let pr = 1 + (PRdes - 1) * Math.pow(Math.max(nc, 0.05), pr_exp);
+  pr = clamp(pr, 1.01, 2.4);
+  let mdot = mdot_des * Math.pow(nc, 0.92) * (Pt2 / (Pisa * eta_in)) * Math.sqrt(Tisa / Tt2);
+  mdot = Math.max(0.004, mdot);
+  let fuel = fuelSched;
+  if (opts.fuel_mode === "track") {
+    fuel = fuelSched * (mdot / Math.max(1e-6, mdot_des * Math.pow(rpm/Ndes, 0.92)));
+    fuel = clamp(fuel, fuelIdle * 0.4, fuelFull * 1.25);
+  }
+  const Tt3s = Tt2 * Math.pow(pr, (g_c-1)/g_c);
+  const eta_c_loc = clamp(eta_c * (1 - 0.07*Math.abs(nc-1)), 0.56, 0.74);
+  const Tt3 = Tt2 + (Tt3s - Tt2) / eta_c_loc;
+  const Pt3 = Pt2 * pr;
+  const eta_b = Math.min(0.995, eta_b_des * (lhv / 43e6) * (43e6 / lhv));
+  const Tt4 = (mdot*cp_c*Tt3 + fuel*lhv*Math.min(0.995, eta_b_des)) / ((mdot+fuel)*cp_t);
+  const Pt4 = Pt3 * (1 - ploss);
+  const Wc = mdot * cp_c * (Tt3 - Tt2);
+  const Wt = Wc / eta_m;
+  const Tt5 = Tt4 - Wt / ((mdot+fuel)*cp_t);
+  const eta_t_loc = Math.max(0.64, eta_t * (1 - 0.05*Math.abs(nc-1)));
+  const Tt5s = Tt4 - (Tt4 - Tt5) / eta_t_loc;
+  const Pt5 = Pt4 * Math.pow(Math.max(Tt5s,1)/Tt4, g_t/(g_t-1));
+  const pr_crit = Math.pow((g_t+1)/2, g_t/(g_t-1));
+  const npr = Pt5 / P0;
+  let Ve = 0, Pe = P0, Te = Tt5, choked = false, exit_mach = 0;
+  if (npr > 1.001) {
+    if (npr >= pr_crit) {
+      choked = true;
+      Pe = Pt5 / pr_crit;
+      Te = Tt5 * (2/(g_t+1));
+      Ve = Math.sqrt(g_t*R*Te) * Math.sqrt(eta_n);
+      exit_mach = 1;
+    } else {
+      Pe = P0;
+      Te = Tt5 * Math.pow(P0/Pt5, (g_t-1)/g_t);
+      Ve = Math.sqrt(Math.max(0, 2*eta_n*cp_t*(Tt5-Te)));
+      exit_mach = Ve / Math.sqrt(g_t*R*Te);
+    }
+  }
+  const thrust = Math.max(0, (mdot+fuel)*Ve + (Pe-P0)*A8 - mdot*V);
+  const stations = [
+    st("inlet", "Inlet", T0-273.15, P0/1000, M0, V),
+    st("compressor", "Compressor", Tt2-273.15, Pt2/1000, 0.35*nc, 80*nc),
+    st("diffuser", "Diffuser", Tt3-273.15, Pt3/1000, 0.22, 70),
+    st("combustor", "Combustor", Tt4-273.15, Pt4/1000, 0.18, 90),
+    st("ngv", "NGV", Tt4-273.15, Pt4/1000, 0.85, 420),
+    st("turbine", "Turbine", Tt5-273.15, Pt5/1000, 0.45, 220),
+    st("nozzle", "Nozzle", Te-273.15, Pe/1000, exit_mach, Ve)
+  ];
+  return {
+    ok: true, running: true, throttle_pct: throttle, rpm, thrust_n: thrust, thrust_lbf: thrust/4.4482216,
+    air_mass_flow_kg_s: mdot, main_fuel_flow_kg_s: fuel, opr: pr, tit_k: Tt4, egt_k: Tt5,
+    exit_mach, nozzle_area_mm2: A8*1e6, nozzle_choked: choked, npr, stations,
+    compressor_exit_k: Tt3, far: fuel/mdot
+  };
+}
+function st(id, name, tt_c, pt_kpa, mach, velocity_m_s) {
+  return { id, name, tt_c, pt_kpa, mach, velocity_m_s };
+}
+function offState(T0, P0, V) {
+  const a0 = Math.sqrt(g_c*R*T0);
+  const M0 = V / Math.max(a0,1);
+  const stations = ["inlet","compressor","diffuser","combustor","ngv","turbine","nozzle"].map((id,i) =>
+    st(id, ["Inlet","Compressor","Diffuser","Combustor","NGV","Turbine","Nozzle"][i], T0-273.15, P0/1000, i===0?M0:0, i===0?V:0)
+  );
+  return {
+    ok:true, running:false, throttle_pct:0, rpm:0, thrust_n:0, thrust_lbf:0,
+    air_mass_flow_kg_s:0, main_fuel_flow_kg_s:0, opr:1, tit_k:T0, egt_k:T0,
+    exit_mach:0, nozzle_area_mm2:A8*1e6, nozzle_choked:false, npr:1, stations, far:0
+  };
+}
+function payload() {
+  return {
+    throttle_pct: Number($("throttle").value),
+    fuel_mode: fuelMode,
+    ambient_temperature_k: num("ambient_temperature_k"),
+    ambient_pressure_pa: num("ambient_pressure_pa"),
+    flight_speed_m_s: num("flight_speed_m_s"),
+    fuel_lhv_j_kg: num("fuel_lhv_mj") * 1e6,
+    fuel_flow_idle_kg_s: num("fuel_flow_idle_kg_s"),
+    fuel_flow_full_kg_s: num("fuel_flow_full_kg_s")
+  };
+}
+
+const Z0 = -18, Z1 = 168, CUT_MID = 210, SCALE = 2.55;
+const sections = [
+  ["Inlet","inlet",8],
+  ["Comp","compressor",42],
+  ["Diff","diffuser",62],
+  ["Comb","combustor",88],
+  ["NGV","ngv",112],
+  ["Turb","turbine",126],
+  ["Nozzle","nozzle",152]
+];
+function xOf(z, W) { return 28 + (z - Z0) / (Z1 - Z0) * (W - 56); }
+function yR(r, side) { return CUT_MID + side * r * SCALE; }
+
+function machColor(m) {
+  m = Math.max(0, Math.min(2.2, m || 0));
+  const stops = [[0,[8,58,138]],[0.7,[0,183,216]],[0.85,[61,204,106]],[0.98,[242,210,58]],[1.25,[255,138,31]],[1.7,[225,38,38]],[2.1,[208,0,200]]];
+  for (let i=1;i<stops.length;i++) {
+    if (m <= stops[i][0]) {
+      const [m0,c0]=stops[i-1], [m1,c1]=stops[i];
+      const t=(m-m0)/(m1-m0);
+      return "rgb("+c0.map((v,k)=>Math.round(v+(c1[k]-v)*t)).join(",")+")";
+    }
+  }
+  return "rgb(208,0,200)";
+}
+function contrastText(rgb) {
+  const c=rgb.match(/\d+/g).map(Number);
+  return (.2126*c[0]+.7152*c[1]+.0722*c[2])>145 ? "#111827" : "#ffffff";
+}
+
+function drawEngine(data) {
+  const c = $("engine"), g = c.getContext("2d");
+  const W = c.width, H = c.height;
+  g.clearRect(0,0,W,H);
+  g.fillStyle = "#ffffff";
+  g.fillRect(0,0,W,H);
+  const x = z => xOf(z, W);
+  // casing
+  g.fillStyle = "#d6d3cb";
+  g.strokeStyle = "#334155";
+  g.lineWidth = 2;
+  roundCasing(g, x);
+  // inlet lip
+  g.fillStyle = "#94a3b8";
+  g.beginPath();
+  g.moveTo(x(0), yR(28,-1)); g.lineTo(x(-8), yR(34,-1)); g.lineTo(x(-8), yR(34,1)); g.lineTo(x(0), yR(28,1));
+  g.closePath(); g.fill(); g.stroke();
+  // shaft
+  g.fillStyle = "#64748b";
+  g.fillRect(x(18), yR(4.5,-1), x(138)-x(18), yR(4.5,1)-yR(4.5,-1));
+  // centrifugal compressor wheel
+  drawCentrifugal(g, x(40), 33);
+  // diffuser vanes
+  g.strokeStyle = "#1e293b"; g.lineWidth = 1.4;
+  for (let i=0;i<15;i++) {
+    const yy = yR(24 + (i%5)*3.2, i<8 ? -1 : 1);
+    g.beginPath(); g.moveTo(x(52), yy); g.lineTo(x(64), yy + (i%2?4:-4)); g.stroke();
+  }
+  // annular combustor + vaporizer sticks
+  g.fillStyle = data && data.running ? "rgba(249,115,22,.28)" : "rgba(148,163,184,.18)";
+  g.fillRect(x(70), yR(46,-1), x(108)-x(70), yR(46,1)-yR(46,-1));
+  g.strokeStyle = "#9a3412";
+  for (let i=0;i<6;i++) {
+    const zz = 76 + i*5;
+    g.beginPath(); g.moveTo(x(zz), yR(18,-1)); g.lineTo(x(zz+3), yR(40,-1)); g.stroke();
+    g.beginPath(); g.moveTo(x(zz), yR(18,1)); g.lineTo(x(zz+3), yR(40,1)); g.stroke();
+  }
+  // NGV
+  g.fillStyle = "#475569";
+  for (let i=0;i<8;i++) {
+    const yy = yR(12 + i*4.2, -1);
+    g.fillRect(x(110), yy, 8, 3);
+    g.fillRect(x(110), yR(12 + i*4.2, 1)-3, 8, 3);
+  }
+  // turbine
+  drawTurbine(g, x(126), 33);
+  // convergent nozzle
+  g.fillStyle = "#64748b";
+  g.beginPath();
+  g.moveTo(x(138), yR(42,-1)); g.lineTo(x(158), yR(20.2,-1)); g.lineTo(x(158), yR(20.2,1)); g.lineTo(x(138), yR(42,1));
+  g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = "#0f172a";
+  g.font = "700 13px Segoe UI, sans-serif";
+  g.fillText("Beethoven 5  ·  single-stage micro turbojet", x(8), 28);
+  g.font = "12px Segoe UI, sans-serif";
+  g.fillStyle = "#334155";
+  g.fillText("Centrifugal compressor  →  vaporizer combustor  →  axial turbine  →  fixed convergent nozzle", x(8), 46);
+  if (data && data.running) {
+    g.fillStyle = "#9a3412";
+    g.fillText("NPR " + fmt(data.npr,2) + "   PR " + fmt(data.opr,2) + "   TIT " + fmt(data.tit_k-273.15,0) + " °C", x(108), H-18);
+  }
+}
+function roundCasing(g, x) {
+  g.beginPath();
+  g.moveTo(x(0), yR(53.7,-1));
+  g.lineTo(x(130), yR(53.7,-1));
+  g.lineTo(x(138), yR(42,-1));
+  g.lineTo(x(138), yR(42,1));
+  g.lineTo(x(130), yR(53.7,1));
+  g.lineTo(x(0), yR(53.7,1));
+  g.closePath();
+  g.fill(); g.stroke();
+  g.fillStyle = "#f8fafc";
+  g.beginPath();
+  g.moveTo(x(2), yR(48,-1));
+  g.lineTo(x(128), yR(48,-1));
+  g.lineTo(x(128), yR(48,1));
+  g.lineTo(x(2), yR(48,1));
+  g.closePath();
+  g.fill();
+}
+function drawCentrifugal(g, cx, r) {
+  g.save();
+  g.translate(cx, CUT_MID);
+  g.fillStyle = "#cbd5e1";
+  g.strokeStyle = "#1e293b";
+  g.beginPath(); g.arc(0,0,r*SCALE*0.55,0,Math.PI*2); g.fill(); g.stroke();
+  g.strokeStyle = "#334155";
+  for (let i=0;i<10;i++) {
+    const a = i/10*Math.PI*2;
+    g.beginPath(); g.moveTo(Math.cos(a)*8, Math.sin(a)*8); g.lineTo(Math.cos(a)*r*SCALE*0.52, Math.sin(a)*r*SCALE*0.52); g.stroke();
+  }
+  g.restore();
+}
+function drawTurbine(g, cx, r) {
+  g.save();
+  g.translate(cx, CUT_MID);
+  g.fillStyle = "#94a3b8";
+  g.strokeStyle = "#1e293b";
+  g.beginPath(); g.arc(0,0,r*SCALE*0.42,0,Math.PI*2); g.fill(); g.stroke();
+  for (let i=0;i<27;i++) {
+    const a = i/27*Math.PI*2;
+    g.beginPath();
+    g.moveTo(Math.cos(a)*10, Math.sin(a)*10);
+    g.lineTo(Math.cos(a+0.08)*r*SCALE*0.40, Math.sin(a+0.08)*r*SCALE*0.40);
+    g.stroke();
+  }
+  g.restore();
+}
+
+function flowY(z, fraction, side) {
+  let inner = 8, outer = 46;
+  if (z < 20) { inner = 10; outer = 30; }
+  else if (z < 55) { inner = 12; outer = 34; }
+  else if (z < 70) { inner = 16; outer = 44; }
+  else if (z < 110) { inner = 18; outer = 45; }
+  else if (z < 138) { inner = 10; outer = 36; }
+  else { inner = 0; outer = lerp(36, 20.2, clamp((z-138)/20,0,1)); }
+  return CUT_MID + side * lerp(inner, outer, fraction) * SCALE;
+}
+function localFlow(z, data) {
+  const stations = {};
+  (data && data.stations || []).forEach(s => stations[s.id]=s);
+  const pts = sections.map(sec => ({z:sec[2], st:stations[sec[1]]})).filter(p => p.st);
+  if (!pts.length) return {mach:0, velocity:0, temperature:null, pressure:null};
+  let a=pts[0], b=pts[0], t=0;
+  if (z >= pts[pts.length-1].z) a=b=pts[pts.length-1];
+  else if (z > pts[0].z) {
+    for (let i=1;i<pts.length;i++) if (z <= pts[i].z) { a=pts[i-1]; b=pts[i]; t=(z-a.z)/(b.z-a.z); break; }
+  }
+  const val = key => {
+    const x=a.st[key], y=b.st[key];
+    if (!Number.isFinite(x)) return Number.isFinite(y)?y:null;
+    if (!Number.isFinite(y)) return x;
+    return lerp(x,y,t);
+  };
+  return {mach:val("mach")||0, velocity:val("velocity_m_s")||0, temperature:val("tt_c"), pressure:val("pt_kpa")};
+}
+function hasFlow(data=last) {
+  return !!(data && data.running && data.throttle_pct > 0 && data.air_mass_flow_kg_s > 0);
+}
+const beadSeeds = [];
+[-1,1].forEach((side,si) => {
+  [0.28,0.55,0.80].forEach((fraction,li) => {
+    for (let j=0;j<12;j++) beadSeeds.push({side, fraction, offset:(j+li*0.31+si*0.47)/12, labeled:(li===1 && j%5===2)});
+  });
+});
+function drawBeads() {
+  const c=$("flow-beads"), g=c.getContext("2d");
+  g.clearRect(0,0,c.width,c.height);
+  visibleBeads=[];
+  if (!hasFlow()) { $("bead-tip").hidden=true; return; }
+  const labels=[];
+  beadSeeds.forEach(seed => {
+    const phase = ((flowPhase + seed.offset)%1+1)%1;
+    const z = lerp(0, 158, phase);
+    const x = xOf(z, c.width);
+    const y = flowY(z, seed.fraction, seed.side);
+    const f = localFlow(z, last);
+    const alpha = Math.min(1, phase/0.03, (1-phase)/0.03);
+    g.globalAlpha = Math.max(0, alpha);
+    g.beginPath(); g.arc(x,y,6.2,0,Math.PI*2);
+    g.fillStyle = machColor(f.mach); g.fill();
+    g.lineWidth=3.5; g.strokeStyle="rgba(255,255,255,.95)"; g.stroke();
+    g.lineWidth=1.2; g.strokeStyle="rgba(23,32,51,.9)"; g.stroke();
+    visibleBeads.push({x,y,...f});
+    if (seed.labeled && phase>0.04 && phase<0.96) labels.push({x,y,side:seed.side,f});
+  });
+  g.globalAlpha=1;
+  g.font="600 15px sans-serif"; g.textAlign="center"; g.textBaseline="middle";
+  labels.forEach(({x,y,side,f}) => {
+    const text=fmt(f.velocity,0)+" m/s";
+    const w=g.measureText(text).width+10;
+    const ly=y+side*19;
+    g.fillStyle="rgba(255,255,255,.91)"; g.fillRect(x-w/2, ly-10, w, 20);
+    g.fillStyle="#172033"; g.fillText(text,x,ly);
+  });
+  g.textBaseline="alphabetic";
+}
+function animateFlow(now) {
+  if (previousFrame !== null && hasFlow()) {
+    const dt = Math.min(0.1, Math.max(0, (now-previousFrame)/1000));
+    const speed = 0.18 + Math.min(1.4, (last.exit_mach||0)*0.9);
+    flowPhase = (flowPhase + dt * speed) % 1;
+  }
+  previousFrame = now;
+  drawBeads();
+  requestAnimationFrame(animateFlow);
+}
+
+function spreadLabels(targets, width, chipWidth) {
+  const n=targets.length, spacing=chipWidth+5, half=chipWidth/2, blocks=[];
+  targets.forEach((x,i) => {
+    blocks.push({sum:x-i*spacing, count:1});
+    while (blocks.length>1) {
+      const a=blocks[blocks.length-2], b=blocks[blocks.length-1];
+      if (a.sum/a.count <= b.sum/b.count) break;
+      blocks.splice(-2,2,{sum:a.sum+b.sum, count:a.count+b.count});
+    }
+  });
+  const maxStart=width-half-(n-1)*spacing, out=[];
+  blocks.forEach(b => { for (let j=0;j<b.count;j++) { const v=Math.max(half, Math.min(maxStart, b.sum/b.count)); out.push(v+out.length*spacing); } });
+  return out;
+}
+function renderChips(data) {
+  const canvas=$("engine"), stage=$("engine-stage");
+  const cssW=canvas.clientWidth || canvas.width;
+  const top=$("stagechips-top"), bottom=$("stagechips");
+  top.innerHTML=""; bottom.innerHTML="";
+  const svg=$("station-arrows"); svg.innerHTML="";
+  svg.setAttribute("viewBox","0 0 "+stage.clientWidth+" "+stage.clientHeight);
+  const ns="http://www.w3.org/2000/svg";
+  const canvasTop=canvas.getBoundingClientRect().top-stage.getBoundingClientRect().top;
+  const ratio=cssW/canvas.width;
+  const stations={}; (data.stations||[]).forEach(s=>stations[s.id]=s);
+  [-1,1].forEach(side => {
+    const host=side<0?top:bottom;
+    const items=sections.map((sec,i)=>({sec,i})).filter(o => side<0 ? o.i%2===0 : o.i%2===1);
+    const chipWidth=Math.min(112, (cssW-(items.length-1)*5)/items.length);
+    const targets=items.map(o => xOf(o.sec[2], canvas.width)*ratio);
+    const positions=spreadLabels(targets, cssW, chipWidth);
+    items.forEach((o,k) => {
+      const [label,id,z]=o.sec, stn=stations[id];
+      const chip=document.createElement("div");
+      chip.className="chip"; chip.style.width=chipWidth+"px"; chip.style.left=positions[k]+"px";
+      const t=stn?fmt(stn.tt_c,0)+"°C":"—";
+      const pr=stn?fmt(stn.pt_kpa,1)+" kPa":"—";
+      const v=stn?fmt(stn.velocity_m_s,0)+" m/s":"—";
+      chip.innerHTML="<b>"+label+"</b><span class='t'>"+t+"</span><span class='p'>"+pr+"</span><span class='v'>"+v+"</span>";
+      const speed=chip.querySelector(".v");
+      if (stn && hasFlow(data)) { const color=machColor(stn.mach); speed.style.background=color; speed.style.color=contrastText(color); }
+      else speed.style.background="#e8eef5";
+      host.appendChild(chip);
+      const sr=stage.getBoundingClientRect(), cr=chip.getBoundingClientRect();
+      const x1=positions[k], y1=side<0 ? cr.bottom-sr.top : cr.top-sr.top;
+      const x2=xOf(z, canvas.width)*ratio;
+      const y2=canvasTop + flowY(z, 0.5, side)*ratio;
+      const path=document.createElementNS(ns,"path");
+      path.setAttribute("d","M "+x1+" "+y1+" L "+x2+" "+y2);
+      path.setAttribute("fill","none"); path.setAttribute("stroke","#26364b"); path.setAttribute("stroke-width","1.6");
+      svg.appendChild(path);
+    });
+  });
+}
+
+function drawDial(canvas, frac) {
+  const g=canvas.getContext("2d"), w=canvas.width, h=canvas.height;
+  g.clearRect(0,0,w,h);
+  const cx=w/2, cy=h/2, r=34;
+  g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2); g.strokeStyle="#a69e8c"; g.lineWidth=6; g.stroke();
+  const a=(-210 + clamp(frac,0,1)*240) * Math.PI/180;
+  g.beginPath(); g.moveTo(cx,cy); g.lineTo(cx+Math.cos(a)*(r-4), cy+Math.sin(a)*(r-4));
+  g.strokeStyle="#0969b2"; g.lineWidth=3; g.stroke();
+  g.fillStyle="#172033"; g.beginPath(); g.arc(cx,cy,3,0,Math.PI*2); g.fill();
+}
+function buildDials() {
+  const host=$("dials"); host.innerHTML="";
+  [["RPM",0],["Pressure ratio",1],["TIT",2],["EGT",3],["Airflow",4]].forEach(([name]) => {
+    const d=document.createElement("div"); d.className="dial";
+    d.innerHTML='<div class="name">'+name+'</div><canvas width="92" height="92"></canvas><div class="val">—</div>';
+    host.appendChild(d);
+    drawDial(d.querySelector("canvas"), 0);
+  });
+}
+function updateDials(data) {
+  const vals = [
+    [data.rpm/Ndes, Math.round(data.rpm).toLocaleString("en-US")],
+    [(data.opr-1)/0.8, fmt(data.opr,2)],
+    [Math.max(0,(data.tit_k-273.15)/900), fmt(data.tit_k-273.15,0)+" °C"],
+    [Math.max(0,(data.egt_k-273.15)/850), fmt(data.egt_k-273.15,0)+" °C"],
+    [data.air_mass_flow_kg_s/0.16, fmt(data.air_mass_flow_kg_s,3)+" kg/s"]
+  ];
+  [...$("dials").children].forEach((d,i) => {
+    d.querySelector(".val").textContent = data.running || i===0 ? vals[i][1] : (i===0?"0":"—");
+    drawDial(d.querySelector("canvas"), data.running ? vals[i][0] : 0);
+  });
+}
+
+function render(data) {
+  last = data;
+  $("thrust").textContent = fmt(data.thrust_n,1);
+  $("thrust-lbf").textContent = fmt(data.thrust_lbf,1)+" lbf";
+  $("header-fuel-value").textContent = fmt(data.main_fuel_flow_kg_s,4)+" kg/s";
+  $("header-rpm").textContent = Math.round(data.rpm||0).toLocaleString("en-US");
+  $("header-throttle").textContent = fmt(Number($("throttle").value),0);
+  $("header-lever").textContent = pilotMode ? "Main · Lever "+fmt(Number($("power-lever").value),0)+"%" : "Main · Manual";
+  $("header-exit-mach").textContent = fmt(data.running?data.exit_mach:0,2);
+  $("status").hidden = true;
+  const metrics = [
+    ["Airflow", fmt(data.air_mass_flow_kg_s,3)+" kg/s"],
+    ["Fuel", fmt(data.main_fuel_flow_kg_s*1000,2)+" g/s"],
+    ["PR", fmt(data.opr,2)],
+    ["TIT", fmt((data.tit_k||0)-273.15,0)+" °C"],
+    ["EGT", fmt((data.egt_k||0)-273.15,0)+" °C"],
+    ["NPR", fmt(data.npr,2)],
+    ["Nozzle", data.nozzle_choked ? "Choked" : "Unchoked"]
+  ];
+  $("metrics").innerHTML = metrics.map(([k,v]) => '<div class="metric"><span>'+k+'</span><b>'+v+'</b></div>').join("");
+  $("station-body").innerHTML = (data.stations||[]).map(s =>
+    "<tr><td>"+s.name+"</td><td>"+fmt(s.tt_c,0)+"</td><td>"+fmt(s.pt_kpa,1)+"</td><td>"+fmt(s.mach,2)+"</td><td>"+fmt(s.velocity_m_s,0)+"</td></tr>"
+  ).join("");
+  updateDials(data);
+  drawEngine(data);
+  renderChips(data);
+  drawBeads();
+  updateTone(data);
+  updateFlightReadout(Math.max(0, num("flight_speed_m_s")));
+}
+function run() { render(solveEngine(payload())); }
+
+function setThrottle(pct) {
+  pct = clamp(Math.round(pct), 0, 100);
+  $("throttle").value = String(pct);
+  $("throttle-val").textContent = pct + "%";
+  $("header-throttle").textContent = String(pct);
+  $("power-lever").value = String(pct);
+  $("power-lever-val").textContent = pct + "%";
+}
+function waitMs(ms) { return new Promise(r => setTimeout(r, ms)); }
+function showIgnitionFlash() {
+  const flash=$("ignition-flash"), stage=$("engine-stage"), canvas=$("engine");
+  const stageBox=stage.getBoundingClientRect(), canvasBox=canvas.getBoundingClientRect();
+  flash.style.left = (canvasBox.left-stageBox.left + xOf(88, canvas.width)*(canvasBox.width/canvas.width))+"px";
+  flash.style.top = (canvasBox.top-stageBox.top + CUT_MID*(canvasBox.height/canvas.height))+"px";
+  flash.hidden=false; flash.classList.remove("show"); void flash.offsetWidth; flash.classList.add("show");
+}
+function cancelStartup() {
+  if (!startupRunning) return;
+  startupToken += 1; startupRunning=false; $("startup").disabled=false; $("startup-state").textContent="READY";
+}
+async function runStartup() {
+  if (startupRunning) return;
+  startupRunning=true; const token=++startupToken;
+  $("startup").disabled=true; $("startup-state").textContent="RUNNING";
+  stopPilotRamp();
+  setThrottle(0); $("power-lever").value="0"; $("power-lever-val").textContent="0%";
+  pilotMain = 0;
+  $("startup-step").textContent="1. Engine off"; run();
+  if (token!==startupToken) return; await waitMs(600);
+  $("startup-step").textContent="2. Starter motor";
+  setThrottle(3); run();
+  if (token!==startupToken) return; await waitMs(800);
+  showIgnitionFlash();
+  $("startup-step").textContent="3. Ignition";
+  setThrottle(6); run();
+  if (token!==startupToken) return; await waitMs(800);
+  $("startup-step").textContent="4. Idle";
+  setThrottle(10); $("power-lever").value="10"; $("power-lever-val").textContent="10%"; run();
+  if (token!==startupToken) return; await waitMs(900);
+  for (const pct of [25,50,75,100]) {
+    if (token!==startupToken) return;
+    setThrottle(pct); $("power-lever").value=String(pct); $("power-lever-val").textContent=pct+"%";
+    $("startup-step").textContent="5. Throttle "+pct+"%"; run();
+    await waitMs(380);
+  }
+  if (token!==startupToken) return;
+  $("startup-step").textContent="6. Full throttle";
+  $("startup-state").textContent="FULL";
+  $("startup").disabled=false; startupRunning=false;
+  pilotMain = 100;
+  $("power-lever-state").textContent = "FULL";
+}
+
+function applyPilotSettings() {
+  const main = Math.round(pilotMain);
+  if (Number($("throttle").value) !== main) setThrottle(main);
+  const state = pilotMain<=0 ? "OFF" : (pilotMain<=12 ? "IDLE" : (pilotMain>=100 ? "FULL" : "MAIN"));
+  $("power-lever-state").textContent = state;
+  $("header-lever").textContent = "Main · Lever "+fmt(Number($("power-lever").value),0)+"%";
+}
+function approach(v,target,step){ return v<target ? Math.min(target,v+step) : Math.max(target,v-step); }
+function pilotTick() {
+  if (!pilotMode) { stopPilotRamp(); return; }
+  const now=performance.now();
+  const dt=pilotLast===null?0:Math.max(0,(now-pilotLast)/1000);
+  pilotLast=now;
+  const target=Number($("power-lever").value);
+  if (dt>0) pilotMain = approach(pilotMain, target, 55*dt);
+  applyPilotSettings();
+  if (!flightMode) run();
+  if (Math.abs(pilotMain-target)<0.05) { pilotMain=target; applyPilotSettings(); stopPilotRamp(); if(!flightMode) run(); }
+}
+function stopPilotRamp(){ if(pilotTimer!==null) clearInterval(pilotTimer); pilotTimer=null; pilotLast=null; }
+function startPilotRamp(){ if(pilotTimer!==null) return; pilotLast=performance.now(); pilotTimer=setInterval(pilotTick,30); }
+function setPilotLever(value) {
+  value=clamp(Math.round(Number(value)||0),0,100);
+  $("power-lever").value=String(value);
+  $("power-lever-val").textContent=value+"%";
+  if (!pilotMode) return;
+  cancelStartup();
+  startPilotRamp();
+}
+function syncPilotMode() {
+  $("pilot-mode").setAttribute("aria-checked", String(pilotMode));
+  $("pilot-mode").textContent = pilotMode ? "Pilot lever ON" : "Pilot lever OFF";
+  $("power-lever").disabled = !pilotMode;
+  document.querySelectorAll(".lever-shortcuts button").forEach(b => b.disabled=!pilotMode);
+  $("throttle").disabled = pilotMode;
+  $("throttle").classList.toggle("pilot-locked", pilotMode);
+}
+
+$("power-lever").addEventListener("input", () => setPilotLever($("power-lever").value));
+document.querySelectorAll(".lever-shortcuts button").forEach(b => b.addEventListener("click", () => setPilotLever(Number(b.dataset.lever))));
+$("pilot-mode").addEventListener("click", () => {
+  cancelStartup(); pilotMode=!pilotMode; stopPilotRamp();
+  if (pilotMode) { pilotMain=Number($("throttle").value); setPilotLever(pilotMain); }
+  else {
+    $("power-lever-state").textContent="MANUAL";
+    $("power-lever").value = $("throttle").value;
+    $("power-lever-val").textContent = $("throttle").value + "%";
+  }
+  syncPilotMode(); run();
+});
+  $("throttle").addEventListener("input", () => {
+  cancelStartup();
+  $("throttle-val").textContent = $("throttle").value + "%";
+  if (!pilotMode) {
+    $("power-lever").value = $("throttle").value;
+    $("power-lever-val").textContent = $("throttle").value + "%";
+    $("header-lever").textContent = "Main · Manual";
+    run();
+  }
+});
+$("startup").addEventListener("click", () => {
+  runStartup().catch(err => { $("status").hidden=false; $("status").textContent=String(err); cancelStartup(); });
+});
+["fuel-track","fuel-fixed"].forEach(id => $(id).addEventListener("click", () => {
+  fuelMode = id==="fuel-track" ? "track" : "fixed";
+  $("fuel-track").setAttribute("aria-pressed", String(fuelMode==="track"));
+  $("fuel-fixed").setAttribute("aria-pressed", String(fuelMode==="fixed"));
+  syncFuel(); run();
+}));
+function syncFuel() {
+  const full=Math.max(0,num("fuel_flow_full_kg_s")), idle=Math.max(0,num("fuel_flow_idle_kg_s"));
+  $("fuel-full-far").textContent = "FAR "+(full/0.126).toFixed(4);
+  $("fuel-idle-far").textContent = "FAR "+(idle/0.057).toFixed(4);
+}
+["fuel_flow_full_kg_s","fuel_flow_idle_kg_s","ambient_temperature_k","ambient_pressure_pa","flight_speed_m_s","fuel_lhv_mj"].forEach(id => {
+  $(id).addEventListener("input", () => { syncFuel(); if (!flightMode) run(); updateFlightReadout(Math.max(0,num("flight_speed_m_s"))); });
+});
+syncFuel();
+
+function flightAmbient() {
+  const T=Math.max(1,num("ambient_temperature_k")), P=Math.max(1,num("ambient_pressure_pa"));
+  return { rho: P/(287.05*T), a: Math.sqrt(1.4*287.05*T) };
+}
+function dragRise(m) {
+  if (m<=0.8) return 1;
+  if (m<=1.05) return 1+1.5*(m-0.8)/0.25;
+  if (m<1.5) { const t=(m-1.05)/0.45; return 2.5-0.5*t*t*(3-2*t); }
+  return 2;
+}
+function flightDrag(v) {
+  const {rho,a}=flightAmbient();
+  return 0.5*rho*v*v*Math.max(0,num("drag_cda_m2"))*dragRise(v/a);
+}
+function drawFlightTrace() {
+  const c=$("flight-trace"), g=c.getContext("2d");
+  g.clearRect(0,0,c.width,c.height);
+  if (flightTrace.length<2) return;
+  const t1=flightTrace[flightTrace.length-1].t, t0=Math.max(flightTrace[0].t, t1-120);
+  const pts=flightTrace.filter(p=>p.t>=t0);
+  const vmax=Math.max(20, ...pts.map(p=>p.v))*1.1;
+  g.strokeStyle="#4338ca"; g.lineWidth=1.5; g.beginPath();
+  pts.forEach((p,i) => {
+    const x=2+(p.t-t0)/Math.max(1e-6,t1-t0)*(c.width-4);
+    const y=c.height-2-p.v/vmax*(c.height-4);
+    if(i===0) g.moveTo(x,y); else g.lineTo(x,y);
+  });
+  g.stroke();
+}
+function updateFlightReadout(v) {
+  const {a}=flightAmbient();
+  $("header-speed-ms").textContent=v.toFixed(1);
+  $("header-speed-mph").textContent=(v*2.236936).toFixed(0);
+  $("header-speed-mach").textContent=(v/a).toFixed(2);
+  $("flight-ms").textContent=v.toFixed(1);
+  $("flight-kmh").textContent=(v*3.6).toFixed(0);
+  $("flight-mph").textContent=(v*2.236936).toFixed(0);
+  $("flight-mach").textContent=(v/a).toFixed(2);
+  $("flight-drag").textContent=flightDrag(v).toFixed(1);
+  drawFlightTrace();
+}
+function recordFlight(v) {
+  flightTrace.push({t:flightClock,v});
+  if (flightTrace.length>4000) flightTrace.splice(0, flightTrace.length-4000);
+}
+async function flightStep() {
+  flightTimer=null;
+  if (!flightMode || flightBusy) return;
+  flightBusy=true;
+  const now=performance.now();
+  let dt=flightLastTime===null ? FLIGHT_STEP_MS/1000 : (now-flightLastTime)/1000;
+  flightLastTime=now; dt=Math.max(0, Math.min(dt,2));
+  try {
+    const data=solveEngine(payload());
+    render(data);
+    let v=Math.max(0,num("flight_speed_m_s"));
+    const thrust=data.running ? data.thrust_n : 0;
+    const mass=Math.max(0.1,num("aircraft_mass_kg"));
+    v=Math.max(0, v + (thrust-flightDrag(v))/mass*dt);
+    flightClock += dt;
+    $("flight_speed_m_s").value=v.toFixed(2);
+    recordFlight(v); updateFlightReadout(v);
+  } finally {
+    flightBusy=false;
+    if (flightMode) flightTimer=setTimeout(flightStep, FLIGHT_STEP_MS);
+  }
+}
+function setFlightMode(on) {
+  flightMode=on;
+  $("flight-toggle").setAttribute("aria-pressed", String(on));
+  $("flight-toggle").textContent = on ? "Turn Off Flight Mode" : "Turn On Flight Mode";
+  $("flight-state").textContent = on ? "ON" : "OFF";
+  $("flight-state").classList.toggle("on", on);
+  $("flight-readout").classList.toggle("show", on || flightTrace.length>0);
+  if (flightTimer) { clearTimeout(flightTimer); flightTimer=null; }
+  if (on) {
+    flightLastTime=null;
+    if (!flightTrace.length) recordFlight(Math.max(0,num("flight_speed_m_s")));
+    updateFlightReadout(Math.max(0,num("flight_speed_m_s")));
+    flightTimer=setTimeout(flightStep,0);
+  } else updateFlightReadout(Math.max(0,num("flight_speed_m_s")));
+}
+$("flight-toggle").addEventListener("click", () => setFlightMode(!flightMode));
+$("flight-reset").addEventListener("click", () => {
+  $("flight_speed_m_s").value="0.0"; flightClock=0; flightTrace=[]; recordFlight(0); updateFlightReadout(0);
+  if (!flightMode) $("flight-readout").classList.remove("show");
+  run();
+});
+$("flight_speed_m_s").addEventListener("input", () => { if(!flightMode) updateFlightReadout(Math.max(0,num("flight_speed_m_s"))); });
+
+function currentVolume(){ return soundMuted ? 0 : Number($("volume").value)/100; }
+function applyVolume() {
+  $("volume-val").textContent = soundMuted ? "Muted" : $("volume").value+"%";
+  $("mute").textContent = soundMuted ? "Unmute" : "Mute";
+  $("mute").setAttribute("aria-pressed", String(soundMuted));
+  if (soundMaster && soundContext) soundMaster.gain.setTargetAtTime(currentVolume(), soundContext.currentTime, 0.02);
+}
+function ensureSound() {
+  const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
+  if (!soundContext) { soundContext=new AC(); soundMaster=soundContext.createGain(); soundMaster.gain.value=currentVolume(); soundMaster.connect(soundContext.destination); }
+  if (soundContext.state==="suspended") soundContext.resume().catch(()=>{});
+  return soundContext;
+}
+function stopTone() {
+  if (!toneNodes || !soundContext) return;
+  const now=soundContext.currentTime;
+  toneNodes.gain.gain.setTargetAtTime(0, now, 0.05);
+  try { toneNodes.osc.stop(now+0.2); toneNodes.whine.stop(now+0.2); } catch(e){}
+  toneNodes=null;
+}
+function startTone() {
+  const ctx=ensureSound(); if(!ctx || !musicOn) return;
+  stopTone();
+  const osc=ctx.createOscillator(); osc.type="sawtooth";
+  const whine=ctx.createOscillator(); whine.type="triangle";
+  const filter=ctx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=1800;
+  const gain=ctx.createGain(); gain.gain.value=0.0001;
+  osc.connect(filter); whine.connect(filter); filter.connect(gain); gain.connect(soundMaster);
+  osc.start(); whine.start();
+  toneNodes={osc,whine,gain,filter};
+}
+function updateTone(data) {
+  if (!musicOn || !toneNodes || !soundContext) return;
+  const rpm=data.running ? data.rpm : 0;
+  const f=80 + rpm/79000*920;
+  const now=soundContext.currentTime;
+  toneNodes.osc.frequency.setTargetAtTime(f, now, 0.05);
+  toneNodes.whine.frequency.setTargetAtTime(f*2.02, now, 0.05);
+  toneNodes.gain.gain.setTargetAtTime(rpm>0 ? 0.08 : 0.0001, now, 0.08);
+}
+$("music").addEventListener("click", e => {
+  e.stopPropagation();
+  musicOn=!musicOn;
+  $("music").textContent = musicOn ? "Pause" : "Play";
+  if (musicOn) { startTone(); updateTone(last||{running:false,rpm:0}); }
+  else stopTone();
+});
+$("volume").addEventListener("input", () => { if (soundMuted && Number($("volume").value)>0) soundMuted=false; applyVolume(); });
+$("mute").addEventListener("click", () => { soundMuted=!soundMuted; applyVolume(); });
+applyVolume();
+
+const instructionSteps = [
+  { targets:[".brand"], text:"Beethoven 5 is a single-stage micro gas turbine: centrifugal compressor, vaporizer combustor, and one axial turbine." },
+  { targets:[".engine-canvas"], text:"Air enters the inlet, is compressed by the 66 mm centrifugal wheel, burns in the annular combustor, drives the turbine, and leaves the fixed convergent nozzle." },
+  { targets:["#power-lever-panel"], text:"The power lever and main throttle set engine speed from off through idle to full. There is no afterburner." },
+  { targets:[".startup-panel"], text:"Start Engine runs the starter, ignition, idle, and a spool to full throttle." },
+  { targets:[".flight-panel"], text:"Flight mode changes speed from net thrust and drag, and the header shows Mach." }
+];
+let instrIndex=-1, instrTimer=null;
+function clearHighlights(){ document.querySelectorAll(".instructions-highlight").forEach(el=>el.classList.remove("instructions-highlight")); }
+function showInstruction(i) {
+  clearHighlights();
+  const step=instructionSteps[i];
+  $("instructions-caption").textContent=step.text;
+  $("instructions-caption").classList.add("show");
+  step.targets.forEach(sel => { const el=document.querySelector(sel); if(el) el.classList.add("instructions-highlight"); });
+}
+$("instructions").addEventListener("click", () => {
+  const on=$("instructions").getAttribute("aria-pressed")==="true";
+  if (on) {
+    $("instructions").setAttribute("aria-pressed","false");
+    $("instructions").textContent="Instructions";
+    $("instructions-caption").classList.remove("show");
+    clearHighlights(); clearInterval(instrTimer); instrTimer=null; instrIndex=-1;
+  } else {
+    $("instructions").setAttribute("aria-pressed","true");
+    $("instructions").textContent="Stop instructions";
+    instrIndex=0; showInstruction(0);
+    instrTimer=setInterval(() => { instrIndex=(instrIndex+1)%instructionSteps.length; showInstruction(instrIndex); }, 4200);
+  }
+});
+
+$("flow-beads").addEventListener("mousemove", e => {
+  const c=$("flow-beads"), r=c.getBoundingClientRect();
+  const x=(e.clientX-r.left)*c.width/r.width, y=(e.clientY-r.top)*c.height/r.height;
+  let nearest=null, dist=18;
+  visibleBeads.forEach(b => { const d=Math.hypot(b.x-x,b.y-y); if(d<dist){dist=d; nearest=b;} });
+  const tip=$("bead-tip");
+  if (!nearest || !hasFlow()) { tip.hidden=true; return; }
+  tip.textContent="Temperature "+fmt(nearest.temperature,0)+"°C · Pressure "+fmt(nearest.pressure,1)+" kPa · Airspeed "+fmt(nearest.velocity,0)+" m/s";
+  tip.hidden=false;
+  const sr=$("engine-stage").getBoundingClientRect();
+  tip.style.left=Math.max(0, Math.min(sr.width-tip.offsetWidth, e.clientX-sr.left+12))+"px";
+  tip.style.top=(e.clientY-sr.top+14)+"px";
+});
+$("flow-beads").addEventListener("mouseleave", () => { $("bead-tip").hidden=true; });
+
+new ResizeObserver(() => { if (last) renderChips(last); }).observe($("engine"));
+requestAnimationFrame(animateFlow);
+buildDials();
+syncPilotMode();
+const hash=new URLSearchParams(location.search);
+if (hash.has("throttle")) {
+  const t=clamp(Number(hash.get("throttle"))||0,0,100);
+  setThrottle(t); $("power-lever").value=String(t); $("power-lever-val").textContent=t+"%"; pilotMain=t;
+  applyPilotSettings();
+}
+run();
+window.beethoven5 = { solveEngine, payload, get last(){ return last; } };
+</script>
+</body>
+</html>

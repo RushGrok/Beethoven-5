@@ -1,10 +1,20 @@
 # Beethoven 5
 
-**A single-stage micro gas turbine, about 40 N class, designed around parts you can buy.**
+**Small jet power for American drones, designed here, built from parts you can buy.**
 
 ![Beethoven 5 half-section cutaway](images/half_section_cutaway.png)
 
 Beethoven 5 is a first-pass parametric concept by Colton Sullivan ([@Colton_Rush](https://x.com/Colton_Rush)). Instead of scaling down an existing engine, it is designed to the shelf: the turbine wheel and guide vanes, compressor wheel, and bearings are off-the-shelf parts, and every custom part is sized around them.
+
+## Why it matters
+
+American drones need American-made jet engines. A drone is only as independent as its engine, and small jet engines are the part that is hardest to design, hardest to make, and easiest to lose control of in the supply chain. Beethoven 5 is a step toward an engine that is designed, understood, and eventually built at home, from the drawings and the parameter file to the last bolt.
+
+It starts honest. Today the turbine wheel and guide vanes in the parts list come from an overseas seller, because that is what can be bought right now. Every custom part is open and parametric, drawn so an American shop can machine it once the design is validated, and each purchased part is a slot that a U.S.-made part can fill next.
+
+## A product line for Boom
+
+I'm Colton Sullivan, and I can bring this engine to Boom Supersonic ([@BoomSupersonic](https://x.com/BoomSupersonic)) as a new product. I want to start a line of single-stage micro turbine jet engines at Boom, built on Beethoven 5, to power the drone defense of our nation.
 
 | Diameter | Length | Target thrust | Speed | Pressure ratio |
 |:-:|:-:|:-:|:-:|:-:|

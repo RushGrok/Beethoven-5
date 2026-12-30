@@ -1,20 +1,24 @@
 # Beethoven 5
 
-**Small jet power for American drones, designed here, built from parts you can buy.**
+<!-- VIDEO -->
+
+**Small jet power for American drones.**
 
 ![Beethoven 5 half-section cutaway](images/half_section_cutaway.png)
 
-Beethoven 5 is a first-pass parametric concept by Colton Sullivan ([@Colton_Rush](https://x.com/Colton_Rush)). Instead of scaling down an existing engine, it is designed to the shelf: the turbine wheel and guide vanes, compressor wheel, and bearings are off-the-shelf parts, and every custom part is sized around them.
+Beethoven 5 is a single-stage micro gas turbine by Colton Sullivan ([@Colton_Rush](https://x.com/Colton_Rush)): 76.2 mm across, 185.4 mm long, with a target of about 40 N of thrust. It is designed around parts you can buy off the shelf, with every custom part sized to fit them.
 
 ## Why it matters
 
-American drones need American-made jet engines. A drone is only as independent as its engine, and small jet engines are the part that is hardest to design, hardest to make, and easiest to lose control of in the supply chain. Beethoven 5 is a step toward an engine that is designed, understood, and eventually built at home, from the drawings and the parameter file to the last bolt.
+**American drones need American-made jet engines.**
 
-It starts honest. Today the turbine wheel and guide vanes in the parts list come from an overseas seller, because that is what can be bought right now. Every custom part is open and parametric, drawn so an American shop can machine it once the design is validated, and each purchased part is a slot that a U.S.-made part can fill next.
+A drone is only as independent as the engine that powers it. Small jet engines are the hardest part to design, the hardest to make, and the easiest to lose in the supply chain. Beethoven 5 is a step toward engines that are designed, understood, and built at home.
+
+It starts honest. Today the turbine wheel and guide vanes come from an overseas seller, because that is what can be bought right now. The design is open and parametric, so an American shop can machine the custom parts once it is validated, and every purchased part is a slot a U.S.-made part can fill next.
 
 ## A product line for Boom
 
-I'm Colton Sullivan, and I can bring this engine to Boom Supersonic ([@BoomSupersonic](https://x.com/BoomSupersonic)) as a new product. I want to start a line of single-stage micro turbine jet engines at Boom, built on Beethoven 5, to power the drone defense of our nation.
+I'm Colton Sullivan, and I can bring this new product to Boom Supersonic ([@BoomSupersonic](https://x.com/BoomSupersonic)). I want to start a line of single-stage micro turbine jet engines for Boom, built on Beethoven 5, to power the drone defense of our nation.
 
 | Diameter | Length | Target thrust | Speed | Pressure ratio |
 |:-:|:-:|:-:|:-:|:-:|
@@ -23,7 +27,7 @@ I'm Colton Sullivan, and I can bring this engine to Boom Supersonic ([@BoomSuper
 Part of the Beethoven family: [Beethoven No. 8](https://github.com/RushGrok/JetEngineDesignProjectOpenSource), a five-stage variable-stator turbojet, and [Beethoven 11](https://github.com/RushGrok/Beethoven-11), a Mach 2 engine study.
 
 > [!WARNING]
-> This is a packaging and dimensional concept only. It is not structurally, thermally, aerodynamically, or rotordynamically validated. Do not machine or run hardware without CFD, FEA, rotordynamic critical-speed analysis, X-ray inspection of cast hot-section parts, and dynamic rotor balancing.
+> Beethoven 5 is a first-pass packaging and dimensional concept. It is not structurally, thermally, aerodynamically, or rotordynamically validated, and the model has 17 known part overlaps. Do not machine or run hardware without CFD, FEA, rotordynamic critical-speed analysis, X-ray inspection of cast hot-section parts, and dynamic rotor balancing.
 
 ## Gallery
 
@@ -37,11 +41,6 @@ Part of the Beethoven family: [Beethoven No. 8](https://github.com/RushGrok/JetE
 <td align="center"><img src="images/launch_starter_diagram.png" alt="Launch starter concept"><br><b>Launch starter (concept)</b><br>Concept diagram. <a href="docs/launch_starter_diagram.pdf">PDF</a>.</td>
 </tr>
 </table>
-
-## Design envelope
-
-| Parameter | Value | Driven By |
-|
 
 ## 3D models
 

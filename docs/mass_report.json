@@ -1,0 +1,277 @@
+{
+  "01_compressor_impeller": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 26.977,
+    "mass_g": {
+      "al7075": 75.81
+    }
+  },
+  "05_inlet_compressor_cover": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 118.047,
+    "mass_g": {
+      "al7075": 331.71
+    }
+  },
+  "02a_diffuser_common_backplate": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 47.674,
+    "mass_g": {
+      "al7075": 133.96
+    }
+  },
+  "02b_diffuser_ring_A_66mm": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 20.296,
+    "mass_g": {
+      "al7075": 57.03
+    }
+  },
+  "02c_impeller_seat_spacer_A": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.689,
+    "mass_g": {
+      "al7075": 1.94
+    }
+  },
+  "03_combustor_liner": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 35.06,
+    "mass_g": {
+      "inconel713C": 277.32
+    }
+  },
+  "03s1_vaporizer_stick": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.663,
+    "mass_g": {
+      "inconel713C": 5.24
+    }
+  },
+  "03s2_vaporizer_stick": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.663,
+    "mass_g": {
+      "inconel713C": 5.24
+    }
+  },
+  "03s3_vaporizer_stick": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.663,
+    "mass_g": {
+      "inconel713C": 5.24
+    }
+  },
+  "03s4_vaporizer_stick": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.663,
+    "mass_g": {
+      "inconel713C": 5.24
+    }
+  },
+  "03s5_vaporizer_stick": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.663,
+    "mass_g": {
+      "inconel713C": 5.24
+    }
+  },
+  "03s6_vaporizer_stick": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.663,
+    "mass_g": {
+      "inconel713C": 5.24
+    }
+  },
+  "03r_fuel_manifold_ring": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 2.803,
+    "mass_g": {
+      "inconel713C": 22.17
+    }
+  },
+  "03n1_fuel_needle": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.003,
+    "mass_g": {
+      "inconel713C": 0.02
+    }
+  },
+  "03n2_fuel_needle": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.003,
+    "mass_g": {
+      "inconel713C": 0.02
+    }
+  },
+  "03n3_fuel_needle": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.003,
+    "mass_g": {
+      "inconel713C": 0.02
+    }
+  },
+  "03n4_fuel_needle": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.003,
+    "mass_g": {
+      "inconel713C": 0.02
+    }
+  },
+  "03n5_fuel_needle": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.003,
+    "mass_g": {
+      "inconel713C": 0.02
+    }
+  },
+  "03n6_fuel_needle": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.003,
+    "mass_g": {
+      "inconel713C": 0.02
+    }
+  },
+  "06_exit_nozzle": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 47.58,
+    "mass_g": {
+      "inconel713C": 376.36
+    }
+  },
+  "06b_tail_cone": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 32.234,
+    "mass_g": {
+      "inconel713C": 254.97
+    }
+  },
+  "06c_nozzle_perforated_liner": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 7.628,
+    "mass_g": {
+      "inconel713C": 60.34
+    }
+  },
+  "04_casing_body": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 103.382,
+    "mass_g": {
+      "al6061": 279.13,
+      "steel": 811.55
+    }
+  },
+  "07_ngv_ring": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 21.953,
+    "mass_g": {
+      "inconel713C": 173.65
+    }
+  },
+  "08_turbine_wheel": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 14.92,
+    "mass_g": {
+      "inconel713C": 118.02
+    }
+  },
+  "09_bearing_tunnel": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 25.229,
+    "mass_g": {
+      "steel": 198.05
+    }
+  },
+  "10_shaft": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 6.221,
+    "mass_g": {
+      "steel": 48.84
+    }
+  },
+  "11a_bearing_front_608": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 2.309,
+    "mass_g": {
+      "bearing_steel_approx": 16.16
+    }
+  },
+  "11b_bearing_rear_608": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 2.309,
+    "mass_g": {
+      "bearing_steel_approx": 16.16
+    }
+  },
+  "12_bearing_spacer": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 4.702,
+    "mass_g": {
+      "steel": 36.91
+    }
+  },
+  "13_glow_plug_boss": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.422,
+    "mass_g": {
+      "steel": 3.31
+    }
+  },
+  "14_fuel_inlet_fitting": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.364,
+    "mass_g": {
+      "steel": 2.86
+    }
+  },
+  "15_egt_sensor_boss": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 0.243,
+    "mass_g": {
+      "steel": 1.91
+    }
+  },
+  "16_starter_mount": {
+    "valid": true,
+    "solids": 1,
+    "volume_cm3": 8.649,
+    "mass_g": {
+      "steel": 67.9
+    }
+  },
+  "_total_g_primary_material": 2586.1,
+  "_density_note": "g/cm3: Al7075 2.81, Al6061 2.70, Inconel 713C 7.91, steel 7.85, bearing estimate 7.0 (rings only, no balls modelled separately)"
+}

@@ -1,0 +1,279 @@
+{
+  "00_common_backplate": {
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 47674.3,
+    "bbox_xyz": [
+      106.8,
+      105.39,
+      19.53
+    ],
+    "z": [
+      -1.53,
+      18.0
+    ],
+    "step": "/workspace/turbine_cad/out_parts/diffuser_family/00_common_backplate.step",
+    "stl": "/workspace/turbine_cad/out_parts/diffuser_family/00_common_backplate.stl"
+  },
+  "ring_A_66mm_KJ66": {
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 20295.6,
+    "bbox_xyz": [
+      102.07,
+      102.07,
+      10.03
+    ],
+    "z": [
+      -10.0,
+      0.03
+    ],
+    "step": "/workspace/turbine_cad/out_parts/diffuser_family/ring_A_66mm_KJ66.step",
+    "stl": "/workspace/turbine_cad/out_parts/diffuser_family/ring_A_66mm_KJ66.stl"
+  },
+  "spacer_A_66mm_KJ66_h0.7": {
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 689.3,
+    "bbox_xyz": [
+      36.03,
+      36.03,
+      0.73
+    ],
+    "z": [
+      -0.71,
+      0.01
+    ],
+    "step": "/workspace/turbine_cad/out_parts/diffuser_family/spacer_A_66mm_KJ66_h0.7.step",
+    "stl": "/workspace/turbine_cad/out_parts/diffuser_family/spacer_A_66mm_KJ66_h0.7.stl"
+  },
+  "ring_B_52mm": {
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 34699.0,
+    "bbox_xyz": [
+      102.07,
+      102.07,
+      10.03
+    ],
+    "z": [
+      -10.0,
+      0.03
+    ],
+    "step": "/workspace/turbine_cad/out_parts/diffuser_family/ring_B_52mm.step",
+    "stl": "/workspace/turbine_cad/out_parts/diffuser_family/ring_B_52mm.stl"
+  },
+  "spacer_B_52mm_h2.2": {
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 2204.3,
+    "bbox_xyz": [
+      36.03,
+      36.03,
+      2.23
+    ],
+    "z": [
+      -2.21,
+      0.01
+    ],
+    "step": "/workspace/turbine_cad/out_parts/diffuser_family/spacer_B_52mm_h2.2.step",
+    "stl": "/workspace/turbine_cad/out_parts/diffuser_family/spacer_B_52mm_h2.2.stl"
+  },
+  "ring_C_40mm": {
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 46054.9,
+    "bbox_xyz": [
+      102.07,
+      102.07,
+      10.03
+    ],
+    "z": [
+      -10.0,
+      0.03
+    ],
+    "step": "/workspace/turbine_cad/out_parts/diffuser_family/ring_C_40mm.step",
+    "stl": "/workspace/turbine_cad/out_parts/diffuser_family/ring_C_40mm.stl"
+  },
+  "spacer_C_40mm_h3.2": {
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 3206.3,
+    "bbox_xyz": [
+      36.03,
+      36.03,
+      3.23
+    ],
+    "z": [
+      -3.21,
+      0.01
+    ],
+    "step": "/workspace/turbine_cad/out_parts/diffuser_family/spacer_C_40mm_h3.2.step",
+    "stl": "/workspace/turbine_cad/out_parts/diffuser_family/spacer_C_40mm_h3.2.stl"
+  },
+  "ring_D_71mm_upgrade": {
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 16317.1,
+    "bbox_xyz": [
+      102.07,
+      102.07,
+      10.03
+    ],
+    "z": [
+      -10.0,
+      0.03
+    ],
+    "step": "/workspace/turbine_cad/out_parts/diffuser_family/ring_D_71mm_upgrade.step",
+    "stl": "/workspace/turbine_cad/out_parts/diffuser_family/ring_D_71mm_upgrade.stl"
+  },
+  "spacer_D_71mm_upgrade_h0.5": {
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 492.3,
+    "bbox_xyz": [
+      36.03,
+      36.03,
+      0.53
+    ],
+    "z": [
+      -0.51,
+      0.01
+    ],
+    "step": "/workspace/turbine_cad/out_parts/diffuser_family/spacer_D_71mm_upgrade_h0.5.step",
+    "stl": "/workspace/turbine_cad/out_parts/diffuser_family/spacer_D_71mm_upgrade_h0.5.stl"
+  },
+  "_dims": {
+    "A": {
+      "wheel_tip_d": 66.0,
+      "exit_blade_height": 6.0,
+      "bore": 66.4,
+      "vane_le_d": 70.0,
+      "vane_te_d": 94.0,
+      "n_vanes": 15,
+      "alpha_deg": 67.0,
+      "throat": 4.73,
+      "vane_h": 6.0,
+      "base_t": 4.0,
+      "overall_axial": 10.0,
+      "mass_flow": 0.126,
+      "rpm": 78999,
+      "Cr": 84.7,
+      "Ct": 196.6,
+      "alpha_calc": 66.7,
+      "spacer_h": 0.7
+    },
+    "B": {
+      "wheel_tip_d": 52.0,
+      "exit_blade_height": 4.5,
+      "bore": 52.31,
+      "vane_le_d": 55.15,
+      "vane_te_d": 94.0,
+      "n_vanes": 13,
+      "alpha_deg": 65.6,
+      "throat": 4.51,
+      "vane_h": 4.5,
+      "base_t": 5.5,
+      "overall_axial": 10.0,
+      "mass_flow": 0.0782,
+      "rpm": 100268,
+      "Cr": 89.0,
+      "Ct": 196.6,
+      "alpha_calc": 65.6,
+      "spacer_h": 2.2
+    },
+    "C": {
+      "wheel_tip_d": 40.0,
+      "exit_blade_height": 3.5,
+      "bore": 40.24,
+      "vane_le_d": 42.42,
+      "vane_te_d": 94.0,
+      "n_vanes": 11,
+      "alpha_deg": 65.9,
+      "throat": 3.95,
+      "vane_h": 3.5,
+      "base_t": 6.5,
+      "overall_axial": 10.0,
+      "mass_flow": 0.0463,
+      "rpm": 130348,
+      "Cr": 88.0,
+      "Ct": 196.6,
+      "alpha_calc": 65.9,
+      "spacer_h": 3.2
+    },
+    "D": {
+      "wheel_tip_d": 71.0,
+      "exit_blade_height": 6.2,
+      "bore": 71.43,
+      "vane_le_d": 75.3,
+      "vane_te_d": 94.0,
+      "n_vanes": 17,
+      "alpha_deg": 65.8,
+      "throat": 4.7,
+      "vane_h": 6.2,
+      "base_t": 3.8,
+      "overall_axial": 10.0,
+      "mass_flow": 0.1458,
+      "rpm": 73435,
+      "Cr": 88.2,
+      "Ct": 196.6,
+      "alpha_calc": 65.8,
+      "spacer_h": 0.5
+    }
+  },
+  "_checks": {
+    "A": {
+      "ring_vs_backplate_overlap_mm3": 0,
+      "ring_vs_spacer_overlap_mm3": 0
+    },
+    "B": {
+      "ring_vs_backplate_overlap_mm3": 0,
+      "ring_vs_spacer_overlap_mm3": 0
+    },
+    "C": {
+      "ring_vs_backplate_overlap_mm3": 0,
+      "ring_vs_spacer_overlap_mm3": 0
+    },
+    "D": {
+      "ring_vs_backplate_overlap_mm3": 0,
+      "ring_vs_spacer_overlap_mm3": 0
+    }
+  },
+  "_interface": {
+    "ring_od": 102.0,
+    "ring_axial": 10.0,
+    "pilot_d": 90.0,
+    "pilot_boss_id": 87.0,
+    "pilot_h": 1.5,
+    "pilot_clear": 0.1,
+    "recess_depth": 1.7,
+    "bc_d": 98.0,
+    "n_bolts": 6,
+    "bolt_clear_d": 2.9,
+    "tap_drill_d": 2.05,
+    "cbore_d": 4.6,
+    "cbore_depth": 2.6,
+    "vane_te_d": 94.0,
+    "plate_t": 6.0,
+    "plate_od": 102.0,
+    "tunnel_bore_d": 26.3,
+    "casing_id": 107.4,
+    "n_lugs": 4,
+    "lug_r": 53.35,
+    "lug_w": 10.0,
+    "lug_hole_d": 3.4,
+    "n_straight": 18,
+    "straight_t": 1.2,
+    "straight_len": 12.0,
+    "div_deg": 9.0,
+    "vane_le_t": 1.0,
+    "disk_back_t": 3.0,
+    "back_clear": 0.3,
+    "spacer_od": 36.0
+  },
+  "_assemblies": [
+    "/workspace/turbine_cad/out_parts/diffuser_family/assembly_diffuser_family_side_by_side.step",
+    "/workspace/turbine_cad/out_parts/diffuser_family/assembly_diffuser_A_exploded.step",
+    "/workspace/turbine_cad/out_parts/diffuser_family/assembly_diffuser_family_each_assembled.step"
+  ]
+}

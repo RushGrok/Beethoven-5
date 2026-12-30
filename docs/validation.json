@@ -1,0 +1,510 @@
+{
+  "parts": {
+    "01_compressor_impeller": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 26977.0,
+      "z": [
+        -21.17,
+        3.02
+      ],
+      "step": "./out_parts/01_compressor_impeller.step",
+      "stl": "./out_parts/01_compressor_impeller.stl"
+    },
+    "05_inlet_compressor_cover": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 118047.1,
+      "z": [
+        -29.03,
+        -6.02
+      ],
+      "step": "./out_parts/05_inlet_compressor_cover.step",
+      "stl": "./out_parts/05_inlet_compressor_cover.stl"
+    },
+    "02a_diffuser_common_backplate": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 47674.3,
+      "z": [
+        2.47,
+        22.0
+      ],
+      "step": "./out_parts/02a_diffuser_common_backplate.step",
+      "stl": "./out_parts/02a_diffuser_common_backplate.stl"
+    },
+    "02b_diffuser_ring_A_66mm": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 20295.6,
+      "z": [
+        -6.0,
+        4.03
+      ],
+      "step": "./out_parts/02b_diffuser_ring_A_66mm.step",
+      "stl": "./out_parts/02b_diffuser_ring_A_66mm.stl"
+    },
+    "02c_impeller_seat_spacer_A": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 689.3,
+      "z": [
+        3.29,
+        4.01
+      ],
+      "step": "./out_parts/02c_impeller_seat_spacer_A.step",
+      "stl": "./out_parts/02c_impeller_seat_spacer_A.stl"
+    },
+    "03_combustor_liner": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 35060.0,
+      "z": [
+        22.45,
+        100.55
+      ],
+      "step": "./out_parts/03_combustor_liner.step",
+      "stl": "./out_parts/03_combustor_liner.stl"
+    },
+    "03s1_vaporizer_stick": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 662.9,
+      "z": [
+        16.5,
+        52.51
+      ],
+      "step": "./out_parts/03s1_vaporizer_stick.step",
+      "stl": "./out_parts/03s1_vaporizer_stick.stl"
+    },
+    "03s2_vaporizer_stick": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 662.9,
+      "z": [
+        16.5,
+        52.51
+      ],
+      "step": "./out_parts/03s2_vaporizer_stick.step",
+      "stl": "./out_parts/03s2_vaporizer_stick.stl"
+    },
+    "03s3_vaporizer_stick": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 662.9,
+      "z": [
+        16.5,
+        52.51
+      ],
+      "step": "./out_parts/03s3_vaporizer_stick.step",
+      "stl": "./out_parts/03s3_vaporizer_stick.stl"
+    },
+    "03s4_vaporizer_stick": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 662.9,
+      "z": [
+        16.5,
+        52.51
+      ],
+      "step": "./out_parts/03s4_vaporizer_stick.step",
+      "stl": "./out_parts/03s4_vaporizer_stick.stl"
+    },
+    "03s5_vaporizer_stick": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 662.9,
+      "z": [
+        16.5,
+        52.51
+      ],
+      "step": "./out_parts/03s5_vaporizer_stick.step",
+      "stl": "./out_parts/03s5_vaporizer_stick.stl"
+    },
+    "03s6_vaporizer_stick": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 662.9,
+      "z": [
+        16.5,
+        52.51
+      ],
+      "step": "./out_parts/03s6_vaporizer_stick.step",
+      "stl": "./out_parts/03s6_vaporizer_stick.stl"
+    },
+    "03r_fuel_manifold_ring": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2803.0,
+      "z": [
+        11.97,
+        16.03
+      ],
+      "step": "./out_parts/03r_fuel_manifold_ring.step",
+      "stl": "./out_parts/03r_fuel_manifold_ring.stl"
+    },
+    "03n1_fuel_needle": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 3.1,
+      "z": [
+        16.0,
+        17.0
+      ],
+      "step": "./out_parts/03n1_fuel_needle.step",
+      "stl": "./out_parts/03n1_fuel_needle.stl"
+    },
+    "03n2_fuel_needle": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 3.1,
+      "z": [
+        16.0,
+        17.0
+      ],
+      "step": "./out_parts/03n2_fuel_needle.step",
+      "stl": "./out_parts/03n2_fuel_needle.stl"
+    },
+    "03n3_fuel_needle": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 3.1,
+      "z": [
+        16.0,
+        17.0
+      ],
+      "step": "./out_parts/03n3_fuel_needle.step",
+      "stl": "./out_parts/03n3_fuel_needle.stl"
+    },
+    "03n4_fuel_needle": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 3.1,
+      "z": [
+        16.0,
+        17.0
+      ],
+      "step": "./out_parts/03n4_fuel_needle.step",
+      "stl": "./out_parts/03n4_fuel_needle.stl"
+    },
+    "03n5_fuel_needle": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 3.1,
+      "z": [
+        16.0,
+        17.0
+      ],
+      "step": "./out_parts/03n5_fuel_needle.step",
+      "stl": "./out_parts/03n5_fuel_needle.stl"
+    },
+    "03n6_fuel_needle": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 3.1,
+      "z": [
+        16.0,
+        17.0
+      ],
+      "step": "./out_parts/03n6_fuel_needle.step",
+      "stl": "./out_parts/03n6_fuel_needle.stl"
+    },
+    "06_exit_nozzle": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 47579.8,
+      "z": [
+        121.96,
+        167.53
+      ],
+      "step": "./out_parts/06_exit_nozzle.step",
+      "stl": "./out_parts/06_exit_nozzle.stl"
+    },
+    "06b_tail_cone": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 32234.2,
+      "z": [
+        124.98,
+        167.15
+      ],
+      "step": "./out_parts/06b_tail_cone.step",
+      "stl": "./out_parts/06b_tail_cone.stl"
+    },
+    "06c_nozzle_perforated_liner": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 7628.4,
+      "z": [
+        121.93,
+        167.25
+      ],
+      "step": "./out_parts/06c_nozzle_perforated_liner.step",
+      "stl": "./out_parts/06c_nozzle_perforated_liner.stl"
+    },
+    "04_casing_body": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 103382.0,
+      "z": [
+        -8.06,
+        122.06
+      ],
+      "step": "./out_parts/04_casing_body.step",
+      "stl": "./out_parts/04_casing_body.stl"
+    },
+    "07_ngv_ring": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 21953.3,
+      "z": [
+        101.93,
+        111.57
+      ],
+      "step": "./out_parts/07_ngv_ring.step",
+      "stl": "./out_parts/07_ngv_ring.stl"
+    },
+    "08_turbine_wheel": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 14920.3,
+      "z": [
+        112.41,
+        120.52
+      ],
+      "step": "./out_parts/08_turbine_wheel.step",
+      "stl": "./out_parts/08_turbine_wheel.stl"
+    },
+    "09_bearing_tunnel": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 25228.7,
+      "z": [
+        4.49,
+        104.01
+      ],
+      "step": "./out_parts/09_bearing_tunnel.step",
+      "stl": "./out_parts/09_bearing_tunnel.stl"
+    },
+    "10_shaft": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 6221.5,
+      "z": [
+        -24.0,
+        121.0
+      ],
+      "step": "./out_parts/10_shaft.step",
+      "stl": "./out_parts/10_shaft.stl"
+    },
+    "11a_bearing_front_608": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2309.1,
+      "z": [
+        7.99,
+        15.01
+      ],
+      "step": "./out_parts/11a_bearing_front_608.step",
+      "stl": "./out_parts/11a_bearing_front_608.stl"
+    },
+    "11b_bearing_rear_608": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 2309.1,
+      "z": [
+        92.99,
+        100.01
+      ],
+      "step": "./out_parts/11b_bearing_rear_608.step",
+      "stl": "./out_parts/11b_bearing_rear_608.stl"
+    },
+    "12_bearing_spacer": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 4702.4,
+      "z": [
+        15.0,
+        93.0
+      ],
+      "step": "./out_parts/12_bearing_spacer.step",
+      "stl": "./out_parts/12_bearing_spacer.stl"
+    },
+    "13_glow_plug_boss": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 421.8,
+      "z": [
+        33.5,
+        43.5
+      ],
+      "step": "./out_parts/13_glow_plug_boss.step",
+      "stl": "./out_parts/13_glow_plug_boss.stl"
+    },
+    "14_fuel_inlet_fitting": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 364.1,
+      "z": [
+        10.0,
+        18.0
+      ],
+      "step": "./out_parts/14_fuel_inlet_fitting.step",
+      "stl": "./out_parts/14_fuel_inlet_fitting.stl"
+    },
+    "15_egt_sensor_boss": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 243.5,
+      "z": [
+        109.5,
+        116.5
+      ],
+      "step": "./out_parts/15_egt_sensor_boss.step",
+      "stl": "./out_parts/15_egt_sensor_boss.stl"
+    },
+    "16_starter_mount": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 8649.3,
+      "z": [
+        -29.03,
+        -24.97
+      ],
+      "step": "./out_parts/16_starter_mount.step",
+      "stl": "./out_parts/16_starter_mount.stl"
+    }
+  },
+  "overlaps": [],
+  "diffuser_shift": 4.0,
+  "assembly": [
+    "./out_parts/00_assembly_microturbine_40N.step",
+    "./out_parts/00_assembly_microturbine_40N.stl"
+  ],
+  "nozzle_liner": {
+    "hole_count": 340,
+    "hole_diameter": 1.5,
+    "rows": [
+      {
+        "z": 124.024,
+        "inner_radius": 37.5,
+        "holes": 36
+      },
+      {
+        "z": 127.984,
+        "inner_radius": 37.074,
+        "holes": 36
+      },
+      {
+        "z": 131.7,
+        "inner_radius": 35.467,
+        "holes": 32
+      },
+      {
+        "z": 135.416,
+        "inner_radius": 33.86,
+        "holes": 32
+      },
+      {
+        "z": 139.132,
+        "inner_radius": 32.253,
+        "holes": 32
+      },
+      {
+        "z": 142.848,
+        "inner_radius": 30.646,
+        "holes": 28
+      },
+      {
+        "z": 146.563,
+        "inner_radius": 29.039,
+        "holes": 28
+      },
+      {
+        "z": 150.279,
+        "inner_radius": 27.432,
+        "holes": 28
+      },
+      {
+        "z": 153.995,
+        "inner_radius": 25.825,
+        "holes": 24
+      },
+      {
+        "z": 157.711,
+        "inner_radius": 24.218,
+        "holes": 24
+      },
+      {
+        "z": 161.426,
+        "inner_radius": 22.611,
+        "holes": 20
+      },
+      {
+        "z": 165.142,
+        "inner_radius": 21.004,
+        "holes": 20
+      }
+    ],
+    "row_spacing_meridional": 4.048,
+    "midwall_area_mm2": 9208.1,
+    "hole_area_mm2": 600.8,
+    "open_area_percent": 6.52,
+    "z": [
+      122.0,
+      167.0
+    ],
+    "axial_length": 45.0,
+    "liner_inlet_inner_d": 75.0,
+    "liner_exit_inner_d": 40.4,
+    "liner_exit_outer_d": 42.143,
+    "liner_wall_normal": 0.8,
+    "cooling_gap_normal": 1.5,
+    "cooling_gap_radial_cone": 1.634,
+    "shell_inlet_inner_d": 79.6,
+    "shell_exit_inner_d": 45.412,
+    "shell_exit_outer_d": 47.212,
+    "flange_od": 124.0,
+    "flange_z": [
+      122.0,
+      127.0
+    ],
+    "ribs": {
+      "count": 4,
+      "angles": [
+        45.0,
+        135.0,
+        225.0,
+        315.0
+      ],
+      "angular_width_deg": 2.4,
+      "height_normal": 1.5,
+      "width_range_mm": [
+        0.88,
+        1.67
+      ],
+      "z": [
+        122.5,
+        167.0
+      ]
+    },
+    "front_closure": {
+      "enabled": true,
+      "axial_thickness": 1.0
+    },
+    "slots": {
+      "count": 12,
+      "length": 8.0,
+      "width": 3.0,
+      "center_z": 131.0,
+      "projected_area_mm2": 264.8
+    },
+    "exit_cooling_area_mm2": 218.8
+  },
+  "overlap_check": {
+    "total_pairs": 561,
+    "boolean_pairs": 100,
+    "separated_by_bounding_boxes": 461,
+    "threshold_mm3": 0.01
+  }
+}

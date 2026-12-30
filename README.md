@@ -1,131 +1,98 @@
 # Beethoven 5
 
-<!-- VIDEO -->
+**American drones need American-made jet engines. This is one.**
 
-**Small jet power for American drones.**
+![Beethoven 5 labeled cutaway](images/cutaway_github.png)
 
-![Beethoven 5 half-section cutaway](images/half_section_cutaway.png)
+Beethoven 5 is a 40 N class, single-stage micro gas turbine in the KJ66 family, designed in CAD by Colton Sullivan ([@Colton_Rush](https://x.com/Colton_Rush)). Every one of its 34 parts is modeled as its own solid, from the compressor impeller and 25-vane nozzle guide ring to the 27-blade turbine wheel and a 340-hole perforated nozzle liner, and the full assembly checks clean with zero part overlaps.
 
-Beethoven 5 is a single-stage micro gas turbine by Colton Sullivan ([@Colton_Rush](https://x.com/Colton_Rush)): 76.2 mm across, 185.4 mm long, with a target of about 40 N of thrust. It is designed around parts you can buy off the shelf, with every custom part sized to fit them.
+| Casing diameter | Length | Parts | Modeled mass | Overlaps |
+|:-:|:-:|:-:|:-:|:-:|
+| **124 mm** | **~197 mm** | **34** | **~2.6 kg** | **0 of 561 pairs** |
 
 ## Why it matters
 
-**American drones need American-made jet engines.**
-
-A drone is only as independent as the engine that powers it. Small jet engines are the hardest part to design, the hardest to make, and the easiest to lose in the supply chain. Beethoven 5 is a step toward engines that are designed, understood, and built at home.
-
-It starts honest. Today the turbine wheel and guide vanes come from an overseas seller, because that is what can be bought right now. The design is open and parametric, so an American shop can machine the custom parts once it is validated, and every purchased part is a slot a U.S.-made part can fill next.
+A drone is only as independent as its engine. Small jet engines are the hardest part of a drone to design and the easiest part of the supply chain to lose. Beethoven 5 is a step toward a small turbine that is designed, understood, and built in America, with every drawing open and every part ready to be made by an American shop once the design is validated.
 
 ## A product line for Boom
 
-I'm Colton Sullivan, and I can bring this new product to Boom Supersonic ([@BoomSupersonic](https://x.com/BoomSupersonic)). I want to start a line of single-stage micro turbine jet engines for Boom, built on Beethoven 5, to power the drone defense of our nation.
-
-| Diameter | Length | Target thrust | Speed | Pressure ratio |
-|:-:|:-:|:-:|:-:|:-:|
-| **76.2 mm** | **185.4 mm** | **~40 N** | **~195,000 to 220,000 rpm** | **~1.7 to 1.9** |
+I'm Colton Sullivan, and I can bring this engine to Boom Supersonic ([@BoomSupersonic](https://x.com/BoomSupersonic)) as a new product. I want to start a line of single-stage micro turbine jet engines at Boom, built on Beethoven 5, to power the drone defense of our nation.
 
 Part of the Beethoven family: [Beethoven No. 8](https://github.com/RushGrok/JetEngineDesignProjectOpenSource), a five-stage variable-stator turbojet, and [Beethoven 11](https://github.com/RushGrok/Beethoven-11), a Mach 2 engine study.
 
 > [!WARNING]
-> Beethoven 5 is a first-pass packaging and dimensional concept. It is not structurally, thermally, aerodynamically, or rotordynamically validated, and the model has 17 known part overlaps. Do not machine or run hardware without CFD, FEA, rotordynamic critical-speed analysis, X-ray inspection of cast hot-section parts, and dynamic rotor balancing.
+> Beethoven 5 is a CAD design that has not been built or run. It is not structurally, thermally, aerodynamically, or rotordynamically validated. Do not machine or run hardware without CFD, FEA, rotordynamic critical-speed analysis, X-ray inspection of cast hot-section parts, and dynamic rotor balancing.
 
 ## Gallery
 
-<table>
-<tr>
-<td align="center" width="50%"><img src="images/axial_section.png" alt="Axial section"><br><b>Axial section</b><br>True 2D section at Y = 0, with dimensions and callouts.</td>
-<td align="center" width="50%"><img src="images/iso_exploded.png" alt="Isometric cutaway and exploded view"><br><b>Cutaway and exploded view</b><br>Shaded cutaway and the parts spread along the axis.</td>
-</tr>
-<tr>
-<td align="center"><img src="images/half_section_cutaway.png" alt="Half-section cutaway"><br><b>Half-section cutaway</b><br>Full assembly cut in half to show the inside.</td>
-<td align="center"><img src="images/launch_starter_diagram.png" alt="Launch starter concept"><br><b>Launch starter (concept)</b><br>Concept diagram. <a href="docs/launch_starter_diagram.pdf">PDF</a>.</td>
-</tr>
-</table>
+| | |
+|:-:|:-:|
+| ![Full engine cutaway](images/hd_full_engine_cutaway.png)<br>Full engine cutaway | ![Compressor inlet close-up](images/hd_compressor_inlet_closeup.png)<br>Compressor inlet |
+| ![Combustor section](images/hd_combustor_section.png)<br>Combustor section | ![Turbine stage close-up](images/hd_turbine_stage_closeup.png)<br>Turbine stage |
+| ![Nozzle liner close-up](images/hd_nozzle_liner_closeup.png)<br>Perforated nozzle liner | ![Nozzle liner section](images/nozzle_liner_section.png)<br>Nozzle liner section |
 
-## 3D models
+## Download the model
 
-- [Full assembly STL](cad/stl/beethoven5_assembly.stl) opens in GitHub's 3D viewer. [STEP](cad/step/beethoven5_assembly.step).
-- [Half-section STL](cad/stl/beethoven5_half_section.stl) and [STEP](cad/step/beethoven5_half_section.step).
-- All 24 parts as STL in [`cad/stl`](cad/stl/), numbered to match the parts list. The 16 custom parts are also in STEP in [`cad/step`](cad/step/).
+- Full assembly: [STEP](cad/step/00_assembly_microturbine_40N.step) (67 MB) · [STL](cad/stl/00_assembly_microturbine_40N.stl) (23 MB)
+- Every part as its own STEP and STL in [`cad/step`](cad/step) and [`cad/stl`](cad/stl)
+- Diffuser family (rings A through D on one common backplate) in [`cad/diffuser_family`](cad/diffuser_family)
 
-## Parts list
+## Parts
 
-Estimated total of listed line items: about $1,644. Full details, key dimensions, and notes are in [`docs/bom.csv`](docs/bom.csv).
+34 parts. Masses come from the CAD volumes and the listed material densities ([`docs/mass_report.json`](docs/mass_report.json)); the bearings are modeled as rings only.
 
-| # | Part | Qty | Type | Material / spec | Est. line total |
-|---|---|---|---|---|---|
-| 1 | Intake Bellmouth | 1 | Custom | Al 6061-T6 | $15 |
-| 2 | Compressor Housing (Shroud & Front Cover) | 1 | Custom | Al 7075-T6 | $30 |
-| 3 | [Centrifugal Compressor Wheel](https://www.turbosystems.info/product-page/billet-compressor-wheel-for-hybrid-turbocharger-40-52mm) | 1 | Purchased | Billet Aluminum (6+6 split blade) | $32 |
-| 4 | Diffuser Vane Ring | 1 | Custom | Al 7075-T6 | $35 |
-| 5 | Compressor Spinner Nut | 1 | Custom | Alloy Steel (M4x0.7) | $5 |
-| 6 | Main Shaft | 1 | Custom | 4340 or M50 High-Strength Steel | $25 |
-| 7 | Shaft Tunnel (Bearing Housing) | 1 | Custom | 4140 Steel | $25 |
-| 8 | [Front Bearing](https://principleeng.co.uk/product/model-jet-gas-turbine-bearing-d608-602839/) | 1 | Purchased | GRW D608/602839 Hybrid Ceramic (Si3N4) | $98 |
-| 9 | [Rear Bearing](https://principleeng.co.uk/product/model-jet-gas-turbine-bearing-d608-602839/) | 1 | Purchased | GRW D608/602839 Hybrid Ceramic (Si3N4) | $98 |
-| 10 | [Bearing Preload Wave Spring](https://www.mcmaster.com/) | 1 | Purchased | Spring Steel (22 mm OD wave spring) | $15 |
-| 11 | Bearing Spacer Sleeve | 1 | Custom | Alloy Steel | $10 |
-| 12 | [Combustor Outer Liner](https://www.surepure.com/Sheet-Foil-Ribbon-Strip-Alloy-625-Inconel-625-UNS-No.-N06625/a/2) | 1 | Custom | Inconel 625 (0.8 mm sheet) | $150 |
-| 13 | Combustor Inner Liner | 1 | Custom | Inconel 625 (0.8 mm sheet) | $0 |
-| 14 | Combustor Dome (End Plate) | 1 | Custom | Inconel 625 (0.8 mm sheet) | $0 |
-| 15 | Fuel Manifold Ring | 1 | Custom | 316 Stainless Steel tube | $15 |
-| 16 | Fuel Injectors (Vaporizer Tubes) | 6 | Custom | Inconel 625 seamless tube | $30 |
-| 17 | [Glow Plug (Startup Igniter)](https://www.towerhobbies.com/product/os-engines-8-glow-plug-long-medium-air-car/OSMG2691.html) | 1 | Purchased | O.S. Engines #8 (OSMG2691) | $10 |
-| 18 | [Fuel Inlet Fitting](https://dreamworksrc.com/product/festo-m5-4mm-threaded-straight-push-in/) | 1 | Purchased | Festo M5 to 4 mm Straight Push-In | $5 |
-| 19 | Bearing Lube Line | 1 | Custom | 316 Stainless Steel capillary tube | $10 |
-| 20 | [Nozzle Guide Vane (NGV) Ring](https://www.aliexpress.com/i/1005011681556004.html) | 1 | Purchased | Cast Superalloy (matched to 54mm rotor) | $0 |
-| 21 | [Axial Turbine Wheel (54 mm)](https://www.aliexpress.com/i/1005011681556004.html) | 1 | Purchased | Cast 713C (material unstated on listing) | $240 |
-| 22 | [Turbine Nut](https://www.onlinemetals.com/en/buy/nickel-round-bar-718) | 1 | Custom | Inconel 718 (M6) | $20 |
-| 23 | Outer Casing | 1 | Custom | 321 Stainless Steel tube | $35 |
-| 24 | Exhaust Nozzle & Inner Tailcone | 1 | Custom | Inconel 625 (0.8 mm sheet) | $0 |
-| 25 | [Cold-Side Fasteners (Front Cover & Diffuser)](https://www.mcmaster.com/) | 8 | Purchased | A2-70 Stainless M3 SHCS | $8 |
-| 26 | [Hot-Side Fasteners (NGV/Case & Exhaust)](https://www.mcmaster.com/) | 10 | Purchased | A286 High-Temp Alloy M3 Screws | $30 |
-| 27 | [Cold-Side O-Rings](https://www1.mcmaster.com/9263K49/) | 2 | Purchased | Viton Fluoroelastomer | $10 |
-| 28 | [Crush Washers (Fuel & Lube Fittings)](https://www.mcmaster.com/) | 2 | Purchased | Annealed Copper | $8 |
-| 29 | [Fuel Pump (Ancillary)](https://www.turbinesolutions.co.uk/turbine-accessories?orderby=11&pagesize=36) | 1 | Purchased | Hausl ZP3R725F Micro Turbine Pump | $162 |
-| 30 | [Starter Motor w/ Bendix (Ancillary)](https://www.turbinesolutions.co.uk/turbine-accessories?orderby=11&pagesize=36) | 1 | Purchased | Wren 44/45i Class Starter w/ Bendix | $96 |
-| 31 | [Fuel & Gas Solenoid Valves (Ancillary)](https://www.turbinesolutions.co.uk/turbine-accessories?orderby=11&pagesize=36) | 2 | Purchased | Festo 3 mm Solenoid Valve | $152 |
-| 32 | [FADEC ECU + RPM Sensor + EGT Probe (Ancillary)](https://www.minijetengine.com/collections/all) | 1 | Purchased | Universal Micro-Turbine FADEC (Xicoy V10 / MiniJets / DIY) | $275 |
+| Part | Description | Material | Mass (g) | Files |
+|---|---|---|--:|---|
+| `01_compressor_impeller` | Compressor impeller | Al 7075 | 75.8 | [STEP](cad/step/01_compressor_impeller.step) · [STL](cad/stl/01_compressor_impeller.stl) |
+| `05_inlet_compressor_cover` | Inlet and compressor cover | Al 7075 | 331.7 | [STEP](cad/step/05_inlet_compressor_cover.step) · [STL](cad/stl/05_inlet_compressor_cover.stl) |
+| `02a_diffuser_common_backplate` | Diffuser common backplate (18 straightening vanes) | Al 7075 | 134.0 | [STEP](cad/step/02a_diffuser_common_backplate.step) · [STL](cad/stl/02a_diffuser_common_backplate.stl) |
+| `02b_diffuser_ring_A_66mm` | Diffuser ring A, 66 mm (KJ66) | Al 7075 | 57.0 | [STEP](cad/step/02b_diffuser_ring_A_66mm.step) · [STL](cad/stl/02b_diffuser_ring_A_66mm.stl) |
+| `02c_impeller_seat_spacer_A` | Impeller seat spacer A | Al 7075 | 1.9 | [STEP](cad/step/02c_impeller_seat_spacer_A.step) · [STL](cad/stl/02c_impeller_seat_spacer_A.stl) |
+| `03_combustor_liner` | Combustor liner | Inconel 713C | 277.3 | [STEP](cad/step/03_combustor_liner.step) · [STL](cad/stl/03_combustor_liner.stl) |
+| `03s1_vaporizer_stick` | Vaporizer stick 1 of 6 | Inconel 713C | 5.2 | [STEP](cad/step/03s1_vaporizer_stick.step) · [STL](cad/stl/03s1_vaporizer_stick.stl) |
+| `03s2_vaporizer_stick` | Vaporizer stick 2 of 6 | Inconel 713C | 5.2 | [STEP](cad/step/03s2_vaporizer_stick.step) · [STL](cad/stl/03s2_vaporizer_stick.stl) |
+| `03s3_vaporizer_stick` | Vaporizer stick 3 of 6 | Inconel 713C | 5.2 | [STEP](cad/step/03s3_vaporizer_stick.step) · [STL](cad/stl/03s3_vaporizer_stick.stl) |
+| `03s4_vaporizer_stick` | Vaporizer stick 4 of 6 | Inconel 713C | 5.2 | [STEP](cad/step/03s4_vaporizer_stick.step) · [STL](cad/stl/03s4_vaporizer_stick.stl) |
+| `03s5_vaporizer_stick` | Vaporizer stick 5 of 6 | Inconel 713C | 5.2 | [STEP](cad/step/03s5_vaporizer_stick.step) · [STL](cad/stl/03s5_vaporizer_stick.stl) |
+| `03s6_vaporizer_stick` | Vaporizer stick 6 of 6 | Inconel 713C | 5.2 | [STEP](cad/step/03s6_vaporizer_stick.step) · [STL](cad/stl/03s6_vaporizer_stick.stl) |
+| `03r_fuel_manifold_ring` | Fuel manifold ring | Inconel 713C | 22.2 | [STEP](cad/step/03r_fuel_manifold_ring.step) · [STL](cad/stl/03r_fuel_manifold_ring.stl) |
+| `03n1_fuel_needle` | Fuel needle 1 of 6 | Inconel 713C | 0.0 | [STEP](cad/step/03n1_fuel_needle.step) · [STL](cad/stl/03n1_fuel_needle.stl) |
+| `03n2_fuel_needle` | Fuel needle 2 of 6 | Inconel 713C | 0.0 | [STEP](cad/step/03n2_fuel_needle.step) · [STL](cad/stl/03n2_fuel_needle.stl) |
+| `03n3_fuel_needle` | Fuel needle 3 of 6 | Inconel 713C | 0.0 | [STEP](cad/step/03n3_fuel_needle.step) · [STL](cad/stl/03n3_fuel_needle.stl) |
+| `03n4_fuel_needle` | Fuel needle 4 of 6 | Inconel 713C | 0.0 | [STEP](cad/step/03n4_fuel_needle.step) · [STL](cad/stl/03n4_fuel_needle.stl) |
+| `03n5_fuel_needle` | Fuel needle 5 of 6 | Inconel 713C | 0.0 | [STEP](cad/step/03n5_fuel_needle.step) · [STL](cad/stl/03n5_fuel_needle.stl) |
+| `03n6_fuel_needle` | Fuel needle 6 of 6 | Inconel 713C | 0.0 | [STEP](cad/step/03n6_fuel_needle.step) · [STL](cad/stl/03n6_fuel_needle.stl) |
+| `06_exit_nozzle` | Exit nozzle | Inconel 713C | 376.4 | [STEP](cad/step/06_exit_nozzle.step) · [STL](cad/stl/06_exit_nozzle.stl) |
+| `06b_tail_cone` | Tail cone | Inconel 713C | 255.0 | [STEP](cad/step/06b_tail_cone.step) · [STL](cad/stl/06b_tail_cone.stl) |
+| `06c_nozzle_perforated_liner` | Nozzle perforated liner (340 holes, 1.5 mm) | Inconel 713C | 60.3 | [STEP](cad/step/06c_nozzle_perforated_liner.step) · [STL](cad/stl/06c_nozzle_perforated_liner.stl) |
+| `04_casing_body` | Casing body | Al 6061 (steel option: 811.6 g) | 279.1 | [STEP](cad/step/04_casing_body.step) · [STL](cad/stl/04_casing_body.stl) |
+| `07_ngv_ring` | Nozzle guide vane ring (25 vanes) | Inconel 713C | 173.7 | [STEP](cad/step/07_ngv_ring.step) · [STL](cad/stl/07_ngv_ring.stl) |
+| `08_turbine_wheel` | Turbine wheel (27 blades) | Inconel 713C | 118.0 | [STEP](cad/step/08_turbine_wheel.step) · [STL](cad/stl/08_turbine_wheel.stl) |
+| `09_bearing_tunnel` | Bearing tunnel | Steel | 198.1 | [STEP](cad/step/09_bearing_tunnel.step) · [STL](cad/stl/09_bearing_tunnel.stl) |
+| `10_shaft` | Shaft | Steel | 48.8 | [STEP](cad/step/10_shaft.step) · [STL](cad/stl/10_shaft.stl) |
+| `11a_bearing_front_608` | Front bearing, 608 size | Bearing steel | 16.2 | [STEP](cad/step/11a_bearing_front_608.step) · [STL](cad/stl/11a_bearing_front_608.stl) |
+| `11b_bearing_rear_608` | Rear bearing, 608 size | Bearing steel | 16.2 | [STEP](cad/step/11b_bearing_rear_608.step) · [STL](cad/stl/11b_bearing_rear_608.stl) |
+| `12_bearing_spacer` | Bearing spacer | Steel | 36.9 | [STEP](cad/step/12_bearing_spacer.step) · [STL](cad/stl/12_bearing_spacer.stl) |
+| `13_glow_plug_boss` | Glow plug boss | Steel | 3.3 | [STEP](cad/step/13_glow_plug_boss.step) · [STL](cad/stl/13_glow_plug_boss.stl) |
+| `14_fuel_inlet_fitting` | Fuel inlet fitting | Steel | 2.9 | [STEP](cad/step/14_fuel_inlet_fitting.step) · [STL](cad/stl/14_fuel_inlet_fitting.stl) |
+| `15_egt_sensor_boss` | EGT sensor boss | Steel | 1.9 | [STEP](cad/step/15_egt_sensor_boss.step) · [STL](cad/stl/15_egt_sensor_boss.stl) |
+| `16_starter_mount` | Starter mount | Steel | 67.9 | [STEP](cad/step/16_starter_mount.step) · [STL](cad/stl/16_starter_mount.stl) |
 
-## Known issues in the first-pass model
-
-The half-section check found 17 places where parts overlap, listed in [`docs/half_section_interferences.json`](docs/half_section_interferences.json). The largest are the diffuser vane ring and shaft tunnel (1,037 mm³), the compressor wheel and shaft tunnel (851 mm³), and the compressor housing and outer casing (779 mm³). These need to be fixed before any part is made.
-
-## Before machining: open assumptions
-
-The following dimensions are **NOT published** on the vendor listings and are parameterized as assumptions in [`params.py`](cad/source/params.py). **Confirm every item below with the seller (or measure the physical part in hand) before machining any mating custom part:**
-
-1. **AliExpress 54 mm Turbine Wheel + Matching NGV** ([listing](https://www.aliexpress.com/i/1005011681556004.html)):
-   - **Alloy verification:** Listing does not explicitly state Inconel 713C. Confirm material cert / alloy grade and whether the rotor is X-ray inspected and dynamically balanced.
-   - **Exact geometry to confirm:**
-     - `turb_hub_d` (assumed `34.0 mm`) and blade height (assumed `10.0 mm`)
-     - `turb_bore_d` (assumed `6.0 mm`) — directly drives main shaft rear journal and M6 Inconel 718 turbine nut
-     - `turb_axial_len` (assumed `14.0 mm`) and `turb_blade_count` (assumed `12`)
-     - `ngv_flange_od` (assumed `73.8 mm` to pilot inside 74.0 mm casing ID), `ngv_outer_shroud_d` (assumed `54.8 mm`), `ngv_inner_shroud_d` (assumed `34.0 mm`), `ngv_axial_len` (assumed `16.0 mm`), `ngv_vane_count` (assumed `15`).
-   - **Backup if unavailable or unverified:** YiLi Casting custom 713C investment casting (~$50/pc, MOQ 2, [listing](https://turbineblade.en.made-in-china.com/product/ZSXQAvMGXnRK/China-Kj66-RC-Turbo-Jet-Engine-Parts-Turbine-Wheel-NGV-Compressor-Wheel.html)) + third-party X-ray and dynamic balancing.
-
-2. **TurboSystems 40/52 mm Billet Compressor Wheel** ([listing](https://www.turbosystems.info/product-page/billet-compressor-wheel-for-hybrid-turbocharger-40-52mm)):
-   - Published shaft bore is **4.0 mm**. At 195,000–220,000 rpm, a 4 mm cantilevered compressor journal may have low bending stiffness; check rotordynamic critical speeds and consider precision-reaming the wheel bore to 5.0–6.0 mm (or sourcing a 5.08 mm bore wheel such as Kinugawa GT1852V when back in stock).
-   - Confirm exact shroud contour profile (spline/arc) and hub nose diameter (assumed `12.0 mm`) before CNC-machining the Al 7075-T6 compressor shroud ([`02_compressor_housing`](cad/step/02_compressor_housing.step)).
-
-3. **FADEC ECU & Fuel System:**
-   - Xicoy FADEC V-10 is discontinued at Turbine Solutions and MiniJets FADEC ($275) is currently out of stock. Confirm an available universal micro-turbine ECU (or open-source/custom ECU) before ordering the fuel pump and solenoids.
-   - Do **not** buy the AeroPanda Xicoy X45/X60 digital pump ($182) — it is locked exclusively to Xicoy factory engines.
-
-4. **Dynamic Balancing & X-Ray Inspection:**
-   - Budget an additional **$150–$300** for professional high-speed dynamic balancing of the rotating assembly (shaft + compressor wheel + turbine wheel + nuts) and X-ray inspection of the cast turbine wheel if not certified by the seller.
+The full overlap check and per-part geometry are in [`docs/validation.json`](docs/validation.json).
 
 ## Repository layout
 
 ```
-images/        renders and the starter diagram
-cad/step/      STEP files: assembly, half section, and the 16 custom parts
-cad/stl/       STL files: assembly, half section, and all 24 parts
-cad/source/    parametric CadQuery source (params.py is the single source of truth) and render scripts
-docs/          parts list, interference report, starter diagram PDF
+cad/
+  step/              34 parts plus the full assembly
+  stl/               the same set as STL
+  diffuser_family/   interchangeable diffuser rings and assemblies
+  source/            Python build and render scripts
+docs/                validation and mass reports
+images/              renders
+archive/v1/          the first-pass Beethoven 5 concept, kept for reference
 ```
 
-The CadQuery scripts in `cad/source/` were written to run in a working folder and write their outputs there, so set the output folder at the top of each script before running it.
 
 ## License
 

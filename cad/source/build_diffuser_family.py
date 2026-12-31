@@ -16,7 +16,10 @@ Run:  /workspace/turbine_cad/venv/bin/python /workspace/turbine_cad/scripts/buil
 import math, os, json
 import numpy as np
 import cadquery as cq
-from cadquery import Vector, Wire
+from cadquery import Vector, Wire, Edge
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from vane_profiles import airfoil, ring_camber
 
 OUT = "/workspace/turbine_cad/out_parts/diffuser_family"
 
@@ -27,6 +30,10 @@ MU = 0.72
 RHO2 = 1.30                    # impeller-exit density, baseline triangle (kg/m3)
 BLOCK = 0.92                   # exit blockage factor used in the baseline triangle
 ALPHA_BASELINE = 67.0          # established baseline diffuser channel angle
+# cambered airfoil vanes (v2): LE metal angle = baseline flow angle + 1 deg incidence, TE turned toward radial
+VANE = dict(incidence=1.0, te_angle=40.0, le_radius=0.40, te_radius=0.25, t_max=2.4)
+# axial straighteners (v2): cambered, LE aligned with remaining swirl (~25 deg from axial), TE axial
+STRAIGHT = dict(le_angle=25.0, te_angle=0.0, le_radius=0.30, te_radius=0.20, t_max=1.4)
 
 # ---------------------------------------------------------------- interface
 IF = dict(
@@ -129,6 +136,83 @@ def bolt_angles():
     return [360.0 * k / IF['n_bolts'] + 180.0 / IF['n_bolts'] for k in range(IF['n_bolts'])]
 
 
+
+def _dedupe(P, tol=1e-4):
+    out = [P[0]]
+    for q in P[1:]:
+        if np.linalg.norm(q - out[-1]) > tol:
+            out.append(q)
+    if np.linalg.norm(out[0] - out[-1]) < tol:
+        out = out[:-1]
+    return np.array(out)
+
+
+def _rot(P, a):
+    c, s_ = math.cos(a), math.sin(a)
+    return np.c_[P[:, 0] * c - P[:, 1] * s_, P[:, 0] * s_ + P[:, 1] * c]
+
+
+def _densify(P, step=0.02):
+    Q = np.vstack([P, P[0]])
+    out = []
+    for i in range(len(Q) - 1):
+        dd = np.linalg.norm(Q[i + 1] - Q[i])
+        n = max(1, int(dd / step))
+        for k in range(n):
+            out.append(Q[i] + (Q[i + 1] - Q[i]) * k / n)
+    return np.array(out)
+
+
+def min_gap(P, N):
+    """Minimum distance between neighbouring vanes (throat width)."""
+    from scipy.spatial import cKDTree
+    A = _densify(P)
+    B = _rot(A, 2 * math.pi / N)
+    dist, idx = cKDTree(B).query(A)
+    i = int(dist.argmin())
+    return float(dist[i]), A[i], B[idx[i]]
+
+
+def airfoil_profiles(R, d):
+    N = R['n_vanes']
+    a_le = d['alpha'] + VANE['incidence']
+    a_te = VANE['te_angle']
+    X, Y = ring_camber(d['le'] / 2, d['te'] / 2, a_le, a_te)
+    P, info = airfoil(X, Y, VANE['t_max'], VANE['le_radius'], VANE['te_radius'])
+    P = _dedupe(P)
+    gap, p, q = min_gap(P, N)
+    # camber metal angles measured from radial at the LE / TE circle centres
+    info = dict(info, n=N, le_angle_from_radial=a_le, te_angle_from_radial=a_te,
+                throat=gap, throat_at_r=[float(np.hypot(*p)), float(np.hypot(*q))],
+                r_min=float(np.hypot(P[:, 0], P[:, 1]).min()), r_max=float(np.hypot(P[:, 0], P[:, 1]).max()))
+    return [_rot(P, 2 * math.pi * i / N) for i in range(N)], info
+
+
+def straightener_profile(length):
+    S = STRAIGHT
+    npts = 400
+    fr = np.linspace(0, 1, npts)
+    a = fr * length
+    beta = np.radians(S['le_angle'] + (S['te_angle'] - S['le_angle']) * fr)
+    u = np.concatenate([[0], np.cumsum(0.5 * (np.tan(beta[1:]) + np.tan(beta[:-1])) * np.diff(a))])
+    P, info = airfoil(a, u, S['t_max'], S['le_radius'], S['te_radius'])
+    P = _dedupe(P)
+    gap, p, q = min_gap_axial(P, IF['n_straight'])
+    info = dict(info, le_angle_from_axial=S['le_angle'], te_angle_from_axial=S['te_angle'],
+                throat=gap, a_range=[float(P[:, 0].min()), float(P[:, 0].max())], u_range=[float(P[:, 1].min()), float(P[:, 1].max())])
+    return P, info
+
+
+def min_gap_axial(P, N, r_mid=51.7):
+    """Throat between neighbouring straighteners, measured in the developed (a, u) plane at r_mid."""
+    from scipy.spatial import cKDTree
+    A = _densify(P)
+    pitch = 2 * math.pi * r_mid / N
+    B = A + np.array([0, pitch])
+    dist, idx = cKDTree(B).query(A)
+    return float(dist.min()), None, None
+
+
 # ---------------------------------------------------------------- parts
 def build_backplate():
     P = IF
@@ -152,8 +236,13 @@ def build_backplate():
     # straighteners on the back, in the radial-to-axial turn
     r_in = plate_r - 1.0
     r_out = P['casing_id'] / 2 - 0.3
+    prof, sinfo = straightener_profile(P['straight_len'])
+    STRAIGHT['_info'] = sinfo
     for k in range(P['n_straight']):
-        v = cq.Solid.makeBox(r_out - r_in, P['straight_t'], P['straight_len'], Vector(r_in, -P['straight_t'] / 2, P['plate_t']))
+        # profile coords: a = axial distance from LE (z = plate_t), u = circumferential
+        vs = [Vector(r_in, float(u), P['plate_t'] + float(a)) for a, u in prof]
+        wire = Wire.assembleEdges([Edge.makeSpline(vs, periodic=True)])
+        v = cq.Solid.extrudeLinear(wire, [], Vector(r_out - r_in, 0, 0))
         body = body.fuse(v.rotate((0, 0, 0), (0, 0, 1), 360.0 * k / P['n_straight']))
     return one(body.clean())
 
@@ -176,11 +265,15 @@ def build_ring(R):
     # ring occupies z = -H (front, vane tips) to z = 0 (rear seating face)
     body = tube(P['ring_od'] / 2, d['bore'] / 2, base, -base)
     polys, throat = vane_polys(R['n_vanes'], d['le'] / 2, d['te'] / 2, d['alpha'], P['div_deg'], P['vane_le_t'])
-    for poly in polys:
-        vs = [Vector(float(q[0]), float(q[1]), -base) for q in poly]
-        wire = Wire.makePolygon(vs + [vs[0]])
+    profiles, vinfo = airfoil_profiles(R, d)
+    for prof in profiles:
+        vs = [Vector(float(q[0]), float(q[1]), -base) for q in prof]
+        wire = Wire.assembleEdges([Edge.makeSpline(vs, periodic=True)])
         vane = cq.Solid.extrudeLinear(wire, [], Vector(0, 0, -(H - base)))
         body = body.fuse(vane)
+    d['throat_wedge'] = throat
+    throat = vinfo['throat']
+    d['vane_info'] = vinfo
     # pilot recess in the rear face
     body = body.cut(cyl(P['pilot_d'] / 2 + P['pilot_clear'], P['recess_depth'] + 0.01, -P['recess_depth']))
     # bolt holes with counterbores from the front of the base

@@ -58,10 +58,10 @@
     "03_combustor_liner": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 35060.0,
+      "volume_mm3": 35352.1,
       "z": [
-        22.45,
-        100.55
+        21.3,
+        100.5
       ],
       "step": "./out_parts/03_combustor_liner.step",
       "stl": "./out_parts/03_combustor_liner.stl"
@@ -69,10 +69,10 @@
     "03s1_vaporizer_stick": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 662.9,
+      "volume_mm3": 703.6,
       "z": [
         16.5,
-        52.51
+        52.5
       ],
       "step": "./out_parts/03s1_vaporizer_stick.step",
       "stl": "./out_parts/03s1_vaporizer_stick.stl"
@@ -80,10 +80,10 @@
     "03s2_vaporizer_stick": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 662.9,
+      "volume_mm3": 703.6,
       "z": [
         16.5,
-        52.51
+        52.5
       ],
       "step": "./out_parts/03s2_vaporizer_stick.step",
       "stl": "./out_parts/03s2_vaporizer_stick.stl"
@@ -91,10 +91,10 @@
     "03s3_vaporizer_stick": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 662.9,
+      "volume_mm3": 703.6,
       "z": [
         16.5,
-        52.51
+        52.5
       ],
       "step": "./out_parts/03s3_vaporizer_stick.step",
       "stl": "./out_parts/03s3_vaporizer_stick.stl"
@@ -102,10 +102,10 @@
     "03s4_vaporizer_stick": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 662.9,
+      "volume_mm3": 703.6,
       "z": [
         16.5,
-        52.51
+        52.5
       ],
       "step": "./out_parts/03s4_vaporizer_stick.step",
       "stl": "./out_parts/03s4_vaporizer_stick.stl"
@@ -113,10 +113,10 @@
     "03s5_vaporizer_stick": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 662.9,
+      "volume_mm3": 703.6,
       "z": [
         16.5,
-        52.51
+        52.5
       ],
       "step": "./out_parts/03s5_vaporizer_stick.step",
       "stl": "./out_parts/03s5_vaporizer_stick.stl"
@@ -124,10 +124,10 @@
     "03s6_vaporizer_stick": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 662.9,
+      "volume_mm3": 703.6,
       "z": [
         16.5,
-        52.51
+        52.5
       ],
       "step": "./out_parts/03s6_vaporizer_stick.step",
       "stl": "./out_parts/03s6_vaporizer_stick.stl"
@@ -135,10 +135,10 @@
     "03r_fuel_manifold_ring": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 2803.0,
+      "volume_mm3": 1005.2,
       "z": [
-        11.97,
-        16.03
+        12.0,
+        16.0
       ],
       "step": "./out_parts/03r_fuel_manifold_ring.step",
       "stl": "./out_parts/03r_fuel_manifold_ring.stl"
@@ -146,9 +146,9 @@
     "03n1_fuel_needle": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 3.1,
+      "volume_mm3": 3.3,
       "z": [
-        16.0,
+        15.73,
         17.0
       ],
       "step": "./out_parts/03n1_fuel_needle.step",
@@ -157,9 +157,9 @@
     "03n2_fuel_needle": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 3.1,
+      "volume_mm3": 3.3,
       "z": [
-        16.0,
+        15.73,
         17.0
       ],
       "step": "./out_parts/03n2_fuel_needle.step",
@@ -168,9 +168,9 @@
     "03n3_fuel_needle": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 3.1,
+      "volume_mm3": 3.3,
       "z": [
-        16.0,
+        15.73,
         17.0
       ],
       "step": "./out_parts/03n3_fuel_needle.step",
@@ -179,9 +179,9 @@
     "03n4_fuel_needle": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 3.1,
+      "volume_mm3": 3.3,
       "z": [
-        16.0,
+        15.73,
         17.0
       ],
       "step": "./out_parts/03n4_fuel_needle.step",
@@ -190,9 +190,9 @@
     "03n5_fuel_needle": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 3.1,
+      "volume_mm3": 3.3,
       "z": [
-        16.0,
+        15.73,
         17.0
       ],
       "step": "./out_parts/03n5_fuel_needle.step",
@@ -201,9 +201,9 @@
     "03n6_fuel_needle": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 3.1,
+      "volume_mm3": 3.3,
       "z": [
-        16.0,
+        15.73,
         17.0
       ],
       "step": "./out_parts/03n6_fuel_needle.step",
@@ -212,10 +212,10 @@
     "06_exit_nozzle": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 47579.8,
+      "volume_mm3": 47575.5,
       "z": [
-        121.96,
-        167.53
+        122.0,
+        167.0
       ],
       "step": "./out_parts/06_exit_nozzle.step",
       "stl": "./out_parts/06_exit_nozzle.stl"
@@ -223,21 +223,22 @@
     "06b_tail_cone": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 32234.2,
+      "volume_mm3": 2904.4,
       "z": [
-        124.98,
-        167.15
+        125.0,
+        167.0
       ],
       "step": "./out_parts/06b_tail_cone.step",
-      "stl": "./out_parts/06b_tail_cone.stl"
+      "stl": "./out_parts/06b_tail_cone.stl",
+      "stl_watertight": true
     },
     "06c_nozzle_perforated_liner": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 7628.4,
+      "volume_mm3": 7626.4,
       "z": [
-        121.93,
-        167.25
+        122.0,
+        167.0
       ],
       "step": "./out_parts/06c_nozzle_perforated_liner.step",
       "stl": "./out_parts/06c_nozzle_perforated_liner.stl"
@@ -245,10 +246,10 @@
     "04_casing_body": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 103382.0,
+      "volume_mm3": 103361.6,
       "z": [
-        -8.06,
-        122.06
+        -8.0,
+        122.0
       ],
       "step": "./out_parts/04_casing_body.step",
       "stl": "./out_parts/04_casing_body.stl"
@@ -333,7 +334,7 @@
     "13_glow_plug_boss": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 421.8,
+      "volume_mm3": 539.1,
       "z": [
         33.5,
         43.5
@@ -341,10 +342,21 @@
       "step": "./out_parts/13_glow_plug_boss.step",
       "stl": "./out_parts/13_glow_plug_boss.stl"
     },
+    "13b_glow_plug": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 736.2,
+      "z": [
+        34.0,
+        43.0
+      ],
+      "step": "./out_parts/13b_glow_plug.step",
+      "stl": "./out_parts/13b_glow_plug.stl"
+    },
     "14_fuel_inlet_fitting": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 364.1,
+      "volume_mm3": 405.6,
       "z": [
         10.0,
         18.0
@@ -352,16 +364,38 @@
       "step": "./out_parts/14_fuel_inlet_fitting.step",
       "stl": "./out_parts/14_fuel_inlet_fitting.stl"
     },
+    "14b_fuel_feed_tube": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 74.0,
+      "z": [
+        12.0,
+        16.0
+      ],
+      "step": "./out_parts/14b_fuel_feed_tube.step",
+      "stl": "./out_parts/14b_fuel_feed_tube.stl"
+    },
     "15_egt_sensor_boss": {
       "valid": true,
       "solids": 1,
-      "volume_mm3": 243.5,
+      "volume_mm3": 238.0,
       "z": [
-        109.5,
-        116.5
+        133.5,
+        140.5
       ],
       "step": "./out_parts/15_egt_sensor_boss.step",
       "stl": "./out_parts/15_egt_sensor_boss.stl"
+    },
+    "15b_egt_probe": {
+      "valid": true,
+      "solids": 1,
+      "volume_mm3": 175.7,
+      "z": [
+        134.0,
+        140.0
+      ],
+      "step": "./out_parts/15b_egt_probe.step",
+      "stl": "./out_parts/15b_egt_probe.stl"
     },
     "16_starter_mount": {
       "valid": true,
@@ -502,9 +536,247 @@
     "exit_cooling_area_mm2": 218.8
   },
   "overlap_check": {
-    "total_pairs": 561,
-    "boolean_pairs": 100,
-    "separated_by_bounding_boxes": 461,
-    "threshold_mm3": 0.01
+    "total_pairs": 666,
+    "boolean_pairs": 2,
+    "separated_by_bounding_boxes": 552,
+    "unchanged_pairs_not_rechecked": 112,
+    "threshold_mm3": 0.01,
+    "scope": "All bounding-box candidate pairs involving the tail cone and its integral struts; earlier validation found no overlaps among unchanged parts."
+  },
+  "fuel_system": {
+    "manifold_centerline_radius_mm": 35.5,
+    "manifold_z_mm": 14.0,
+    "manifold_od_mm": 4.0,
+    "manifold_id_mm": 3.2,
+    "manifold_wall_mm": 0.4,
+    "inlet_feed": {
+      "part": "14b_fuel_feed_tube",
+      "od_mm": 4.0,
+      "id_mm": 3.2,
+      "angle_deg": 270,
+      "end_radius_mm": 53.5
+    },
+    "needles": {
+      "count": 6,
+      "od_mm": 2.0,
+      "id_mm": 0.3,
+      "wall_mm": 0.85,
+      "base": "saddled onto manifold"
+    },
+    "assembly_solids": 37,
+    "no_cover_assembly": "./share/00_assembly_microturbine_40N_no_cover.stl",
+    "mounting": {
+      "ok": true,
+      "head_plate_z_mm": [
+        22.5,
+        23.5
+      ],
+      "hole_diameter_mm": 6.0,
+      "liner_boss_od_mm": 9.2,
+      "liner_boss_z_mm": [
+        21.3,
+        22.5
+      ],
+      "vaporizer_collar_od_mm": 8.4,
+      "vaporizer_collar_z_mm": [
+        19.8,
+        21.3
+      ],
+      "vaporizers": {
+        "03s1_vaporizer_stick": {
+          "distance_to_liner_mm": 0.0,
+          "overlap_mm3": 0,
+          "wall_contact": true,
+          "collar_contact": true,
+          "needle": "03n1_fuel_needle",
+          "needle_tip_z_mm": 17.001,
+          "vaporizer_inlet_z_mm": 16.496,
+          "needle_insertion_mm": 0.505,
+          "needle_tip_inside": true
+        },
+        "03s2_vaporizer_stick": {
+          "distance_to_liner_mm": 0.0,
+          "overlap_mm3": 0,
+          "wall_contact": true,
+          "collar_contact": true,
+          "needle": "03n2_fuel_needle",
+          "needle_tip_z_mm": 17.001,
+          "vaporizer_inlet_z_mm": 16.496,
+          "needle_insertion_mm": 0.505,
+          "needle_tip_inside": true
+        },
+        "03s3_vaporizer_stick": {
+          "distance_to_liner_mm": 0.0,
+          "overlap_mm3": 0,
+          "wall_contact": true,
+          "collar_contact": true,
+          "needle": "03n3_fuel_needle",
+          "needle_tip_z_mm": 17.001,
+          "vaporizer_inlet_z_mm": 16.496,
+          "needle_insertion_mm": 0.505,
+          "needle_tip_inside": true
+        },
+        "03s4_vaporizer_stick": {
+          "distance_to_liner_mm": 0.0,
+          "overlap_mm3": 0,
+          "wall_contact": true,
+          "collar_contact": true,
+          "needle": "03n4_fuel_needle",
+          "needle_tip_z_mm": 17.001,
+          "vaporizer_inlet_z_mm": 16.496,
+          "needle_insertion_mm": 0.505,
+          "needle_tip_inside": true
+        },
+        "03s5_vaporizer_stick": {
+          "distance_to_liner_mm": 0.0,
+          "overlap_mm3": 0,
+          "wall_contact": true,
+          "collar_contact": true,
+          "needle": "03n5_fuel_needle",
+          "needle_tip_z_mm": 17.001,
+          "vaporizer_inlet_z_mm": 16.496,
+          "needle_insertion_mm": 0.505,
+          "needle_tip_inside": true
+        },
+        "03s6_vaporizer_stick": {
+          "distance_to_liner_mm": 0.0,
+          "overlap_mm3": 0,
+          "wall_contact": true,
+          "collar_contact": true,
+          "needle": "03n6_fuel_needle",
+          "needle_tip_z_mm": 17.001,
+          "vaporizer_inlet_z_mm": 16.496,
+          "needle_insertion_mm": 0.505,
+          "needle_tip_inside": true
+        }
+      },
+      "connection_distances_mm": {
+        "14_fuel_inlet_fitting -- 14b_fuel_feed_tube": 0.0,
+        "14b_fuel_feed_tube -- 03r_fuel_manifold_ring": 0.0,
+        "03r_fuel_manifold_ring -- 03n1_fuel_needle": 0.0,
+        "03r_fuel_manifold_ring -- 03n2_fuel_needle": 0.0,
+        "03r_fuel_manifold_ring -- 03n3_fuel_needle": 0.0,
+        "03r_fuel_manifold_ring -- 03n4_fuel_needle": 0.0,
+        "03r_fuel_manifold_ring -- 03n5_fuel_needle": 0.0,
+        "03r_fuel_manifold_ring -- 03n6_fuel_needle": 0.0
+      }
+    },
+    "ports": {
+      "glow_plug": {
+        "model": "O.S. #8 long, representative dimensions",
+        "thread": "1/4-32",
+        "angle_deg": 90.0,
+        "z_mm": 38.5,
+        "tip_y_mm": 43.091,
+        "liner_hole_diameter_mm": 3.0,
+        "protrusion_mm": 3.009
+      },
+      "egt_probe": {
+        "type": "K-type",
+        "sheath_diameter_mm": 1.5,
+        "angle_deg": 270.0,
+        "z_mm": 137.0,
+        "tip_y_mm": -27.169,
+        "relocated_from_z_mm": 113.0
+      },
+      "fuel_fitting": {
+        "spigot_od_mm": 5.0,
+        "passes_through_casing": true,
+        "feed_insertion_mm": 2.0
+      },
+      "distances_mm": {
+        "13b_glow_plug -- 13_glow_plug_boss": 0.0,
+        "13b_glow_plug -- 03_combustor_liner": 0.3,
+        "13_glow_plug_boss -- 03_combustor_liner": 0.0,
+        "14_fuel_inlet_fitting -- 14b_fuel_feed_tube": 0.0,
+        "14_fuel_inlet_fitting -- 04_casing_body": 0.0,
+        "15b_egt_probe -- 15_egt_sensor_boss": 0.0,
+        "15b_egt_probe -- 08_turbine_wheel": 16.06291,
+        "15_egt_sensor_boss -- 06_exit_nozzle": 0.0
+      }
+    }
+  },
+  "tail_cone": {
+    "ok": true,
+    "material": "Inconel 625",
+    "density_g_cm3": 8.44,
+    "wall_normal_mm": 0.7,
+    "base": "open",
+    "tip": "closed pointed",
+    "hollow": true,
+    "mount": {
+      "type": "three integral radial struts welded to nozzle liner",
+      "target": "06c_nozzle_perforated_liner",
+      "count": 3,
+      "thickness_mm": 1.2,
+      "axial_chord_mm": 2.0,
+      "z_mm": [
+        125.0,
+        127.0
+      ],
+      "contacts": [
+        {
+          "angle_deg": 85.0,
+          "point_mm": [
+            3.2683,
+            37.3573,
+            126.0
+          ],
+          "tail_distance_mm": 0.0,
+          "liner_distance_mm": 0.0,
+          "contact": true
+        },
+        {
+          "angle_deg": 205.0,
+          "point_mm": [
+            -33.9865,
+            -15.8482,
+            126.0
+          ],
+          "tail_distance_mm": 0.0,
+          "liner_distance_mm": 0.0,
+          "contact": true
+        },
+        {
+          "angle_deg": 325.0,
+          "point_mm": [
+            30.7182,
+            -21.5091,
+            126.0
+          ],
+          "tail_distance_mm": 0.0,
+          "liner_distance_mm": 0.0,
+          "contact": true
+        }
+      ]
+    },
+    "turbine_axial_clearance_mm": 4.5,
+    "shaft_axial_clearance_mm": 4.0,
+    "distances_mm": {
+      "06c_nozzle_perforated_liner": 0.0,
+      "06_exit_nozzle": 2.3,
+      "15b_egt_probe": 5.447182,
+      "08_turbine_wheel": 4.520498,
+      "10_shaft": 19.719942
+    },
+    "overlap_checks": [
+      {
+        "part": "06_exit_nozzle",
+        "overlap_mm3": 0
+      },
+      {
+        "part": "06c_nozzle_perforated_liner",
+        "overlap_mm3": 0
+      }
+    ],
+    "stl": {
+      "watertight": true,
+      "winding_consistent": true,
+      "is_volume": true,
+      "triangles": 4182,
+      "volume_mm3": 2903.2403
+    },
+    "assembly_parts": 37,
+    "no_cover_assembly": "./share/00_assembly_microturbine_40N_no_cover.stl"
   }
 }

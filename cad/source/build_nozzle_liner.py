@@ -212,8 +212,9 @@ def build(z_start=None, exit_d=None):
         ]))
     liner = solid(liner.fuse(*additions).clean())
 
-    # The inner gas path is unchanged. Tail-cone struts end 0.05 mm inside it.
-    _, tail = bt.build_nozzle(z_start, exit_d)
+    # Hollow Inconel 625 tail cone; three struts terminate on the liner bore.
+    from build_tail_cone import build_geometry
+    tail = build_geometry(z_start, exit_d)
 
     slot_area = NL['n_slots']*((sl-sw)*sw + math.pi*rr*rr)
     exit_r0, exit_r1 = R(z2, t), R(z2, off)

@@ -1,0 +1,207 @@
+{
+ "overlaps": [],
+ "pairs_checked": 28,
+ "parts": {
+  "01_compressor_impeller": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 26977.0
+  },
+  "02a_diffuser_common_backplate": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 45790.3,
+   "stl_watertight": true
+  },
+  "02b_diffuser_ring_A_66mm": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 15198.5,
+   "stl_watertight": true
+  },
+  "02c_impeller_seat_spacer_A": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 689.3
+  },
+  "03_combustor_liner": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 35352.1
+  },
+  "03n1_fuel_needle": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 3.3
+  },
+  "03n2_fuel_needle": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 3.3
+  },
+  "03n3_fuel_needle": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 3.3
+  },
+  "03n4_fuel_needle": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 3.3
+  },
+  "03n5_fuel_needle": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 3.3
+  },
+  "03n6_fuel_needle": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 3.3
+  },
+  "03r_fuel_manifold_ring": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1005.2
+  },
+  "03s1_vaporizer_stick": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 703.6
+  },
+  "03s2_vaporizer_stick": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 703.6
+  },
+  "03s3_vaporizer_stick": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 703.6
+  },
+  "03s4_vaporizer_stick": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 703.6
+  },
+  "03s5_vaporizer_stick": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 703.6
+  },
+  "03s6_vaporizer_stick": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 703.6
+  },
+  "04_casing_body": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 103361.6
+  },
+  "05_inlet_compressor_cover": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 118047.1
+  },
+  "06_exit_nozzle": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 47575.5
+  },
+  "06b_tail_cone": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2904.4
+  },
+  "06c_nozzle_perforated_liner": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 7626.4
+  },
+  "07_ngv_ring": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 21953.3
+  },
+  "08_turbine_wheel": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 14920.3
+  },
+  "09_bearing_tunnel": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 25228.7
+  },
+  "10_shaft": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6221.5
+  },
+  "11a_bearing_front_608": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2309.1
+  },
+  "11b_bearing_rear_608": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 2309.1
+  },
+  "12_bearing_spacer": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 4702.4
+  },
+  "13_glow_plug_boss": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 539.1
+  },
+  "13b_glow_plug": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 736.2
+  },
+  "14_fuel_inlet_fitting": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 405.6
+  },
+  "14b_fuel_feed_tube": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 74.0
+  },
+  "15_egt_sensor_boss": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 238.0
+  },
+  "15b_egt_probe": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 175.7
+  },
+  "16_starter_mount": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 8649.3
+  },
+  "00_assembly_microturbine_40N": {
+   "valid": true,
+   "solids": 37,
+   "volume_mm3": 497230.8,
+   "stl_watertight": false
+  },
+  "beethoven5_assembly_no_casing": {
+   "valid": true,
+   "solids": 35
+  },
+  "no_cover_stl": {
+   "watertight_bodies": 19,
+   "triangles": 872350
+  }
+ }
+}

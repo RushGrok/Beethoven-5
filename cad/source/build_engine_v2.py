@@ -161,6 +161,10 @@ def main():
     for i, s in enumerate(needles, 1):
         parts[f'03n{i}_fuel_needle'] = s
 
+    # hollow manifold with inlet feed tube, and hollow fuel needles
+    from build_fuel_rail import build_fuel_parts
+    parts.update(build_fuel_parts())
+
     # enlarged nozzle shell, tail cone and separate perforated liner
     import build_nozzle_liner
     noz, nozzle_liner, tail, nozzle_info = build_nozzle_liner.build()
@@ -190,8 +194,17 @@ def main():
     parts['15_egt_sensor_boss'] = build_egt_boss()
     parts['16_starter_mount'] = build_starter_mount()
 
+    from build_fuel_rail import mount_vaporizers, add_feed_order
+    mount_vaporizers(parts)
+    from build_engine_ports import build_ports
+    build_ports(parts)
+    parts = add_feed_order(parts, parts['14b_fuel_feed_tube'])
+
     for name, shp in parts.items():
         export(shp, name)
+        if name == '06b_tail_cone':
+            from build_tail_cone import export as export_tail
+            export_tail(shp)
 
     # assembly
     assy = cq.Assembly(name="microturbine_40N_v2")
@@ -233,6 +246,15 @@ def main():
                                           boolean_pairs=overlap_pairs_checked,
                                           separated_by_bounding_boxes=len(names)*(len(names)-1)//2-overlap_pairs_checked,
                                           threshold_mm3=0.01)), f, indent=2, default=str)
+    from build_fuel_rail import write_no_cover, metadata
+    no_cover = write_no_cover(list(parts))
+    with open(os.path.join(OUT, 'validation.json')) as fh:
+        validation = json.load(fh)
+    validation['fuel_system'] = metadata(parts, no_cover)
+    from build_engine_ports import port_report
+    validation['fuel_system']['ports'] = port_report(parts)
+    with open(os.path.join(OUT, 'validation.json'), 'w') as fh:
+        json.dump(validation, fh, indent=2, default=str)
     write_mass_report(results)
     print('done', flush=True)
 
@@ -252,13 +274,16 @@ def write_mass_report(parts):
             ms = ['bearing_steel_approx']
         else:
             ms = ['steel']
+        if n in ('06b_tail_cone', '06d_tail_cone_struts'):
+            ms = ['inconel625']
+            dens['inconel625'] = 8.44
         mass = {k: round(p['volume_mm3'] / 1000 * dens[k], 2) for k in ms}
         rep[n] = dict(valid=p['valid'], solids=p['solids'],
                       volume_cm3=round(p['volume_mm3'] / 1000, 3), mass_g=mass)
         total += p['volume_mm3'] / 1000 * dens[ms[0]]
     rep['_total_g_primary_material'] = round(total, 1)
     rep['_density_note'] = ('g/cm3: Al7075 2.81, Al6061 2.70, Inconel 713C 7.91, '
-                            'steel 7.85, bearing estimate 7.0 (rings only, no balls modelled separately)')
+                            'Inconel 625 8.44, steel 7.85, bearing estimate 7.0 (rings only, no balls modelled separately)')
     with open(os.path.join(OUT, 'mass_report.json'), 'w') as f:
         json.dump(rep, f, indent=2)
 
